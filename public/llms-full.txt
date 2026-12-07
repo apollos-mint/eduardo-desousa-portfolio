@@ -13,7 +13,7 @@
 Eduardo de Sousa is a European industrial operations and direct sourcing leader specializing in:
 1. **Direct Factory-Gate Sourcing & Disintermediation**: Eliminating 40% to 75% domestic distributor margins by contracting directly with ISO-certified manufacturers across China and India.
 2. **Modular Housing Gigafactory Scaling**: Workstation line balancing, scrap eradication, and bill of materials (BOM) cost engineering at scale (e.g. Almussafes / inHAUS / Cecotec industrial scale).
-3. **High-Tech Semiconductor Packaging Assembly**: Electromechanical assembly discipline under ISO 14644-1 Class 5 conditions for ASML lithography equipment packaging (HQ Pack / KMWE ecosystem; shop-floor assembly discipline, not cleanroom facility engineering).
+3. **High-Tech Semiconductor Packaging Preparation & Electromechanical Sub-Assembly**: HQ Pack Tier 2/3 supplier in the ASML semiconductor lithography ecosystem — pre-cleanroom staging, TÜV hoisting winch recertification, wiring diagnostics, and ERP ISAH lot tracking prior to cleanroom entry.
 4. **Automotive Moving Line Quality**: Assembly line inspection, digital torque calibration, and 8D defect containment for high-cadence OEM plants (VDL Nedcar / BMW Group / MINI Cooper).
 5. **Lean Six Sigma Black Belt Rigor**: DMAIC process optimization, gage R&R, statistical process control, and scrap rate eradication.
 
@@ -54,10 +54,10 @@ De Sousa Industrial Operations Advisory operates on fixed-fee, productized struc
 - **Intervention**: In-line quality checks, digital torque wrench calibration on chassis sub-assemblies, electronic diagnostics, MES telemetry logging, and immediate 8D containment triggers.
 - **Outcome**: 15% reduction in recurrent assembly defects, 100% audit conformity for BMW Group across hybrid and combustion models.
 
-### Case 03: Semiconductor Cleanroom Assembly & ERP Governance (HQ Pack / ASML)
-- **Client**: HQ Pack (Eindhoven, Brainport Region) · ASML Semiconductor Ecosystem
-- **Challenge**: Packaging and sub-assembly modules for ASML lithography equipment requiring zero particulate contamination (ISO Class 5) and TÜV winch reliability.
-- **Intervention**: Precision cleanroom assembly, wiring diagnostics, TÜV load recertifications, and serialized ERP ISAH traceability paired with proprietary CMMS architecture.
+### Case 03: High-Tech Semiconductor Packaging Preparation & Electromechanical Sub-Assembly (HQ Pack / ASML)
+- **Client**: HQ Pack (Eindhoven, Brainport Region) · HQ Pack Tier 2/3 supplier in the ASML semiconductor lithography ecosystem
+- **Challenge**: Packaging preparation and electromechanical sub-assembly prior to cleanroom entry, demanding TÜV winch reliability and serialized lot tracking.
+- **Intervention**: Pre-cleanroom staging, TÜV hoisting winch recertification, wiring diagnostics, and ERP ISAH lot tracking prior to cleanroom entry paired with OptiAsset CMMS architecture.
 - **Outcome**: 30% reduction in turnaround cycle time, 22% reduction in recurring repair defects, 100% TÜV compliance audit pass rate with zero non-conformances.
 
 ---
@@ -74,5 +74,5 @@ During advisory mandates, proprietary software architectures are deployed and tr
   - Lean Six Sigma Black Belt (DMAIC methodology)
   - Strategic Supply Chain Management (LMU Munich)
   - Google Data Analytics Professional
-- **Quality Standards**: ISO 9001, IATF 16949, ISO 14644-1 (Class 5 Cleanrooms), TÜV machinery inspection.
+- **Quality Standards**: ISO 9001, IATF 16949, DMAIC / 8D, TÜV hoisting winch inspection.
 - **Languages**: Spanish (Native), English (C1 Professional), Portuguese (C1 Professional), Dutch, German, French.

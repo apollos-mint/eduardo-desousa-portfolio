@@ -24,7 +24,7 @@
 ## Core Industrial Track Record
 - **Direct Sourcing & Disintermediation**: Directed $800,000 USD/year portfolio (20 containers/quarter from China & India), achieving up to 75% cost reduction by bypassing intermediaries and deploying bilingual on-site inspection teams (PSI/CLI).
 - **Automotive OEM Moving Line (VDL Nedcar)**: Quality inspection of 110–120 BMW and MINI vehicles/shift. Reduced recurrent assembly defects by 15% through digital torque calibration and MES defect logging.
-- **High-Tech Assembly Discipline (HQ Pack / KMWE)**: Electromechanical assembly under ISO Class 5 cleanroom conditions, TÜV winch overhaul, and ISAH ERP governance (assembly/repair discipline; not a cleanroom auditor/builder).
+- **High-Tech Semiconductor Packaging Preparation & Electromechanical Sub-Assembly (HQ Pack)**: HQ Pack Tier 2/3 supplier in the ASML semiconductor lithography ecosystem. Pre-cleanroom staging, TÜV hoisting winch recertification, wiring diagnostics, and ERP ISAH lot tracking prior to cleanroom entry.
 - **Modular Housing & Industrial Manufacturing**: Workstation balancing, scrap reduction, and factory-gate component procurement for modular construction (e.g. Almussafes / inHAUS / Cecotec industrial scale).
 
 ## Language Capabilities

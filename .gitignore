@@ -12,3 +12,4 @@ tsconfig.tsbuildinfo
 feedback*
 frames*/
 brag-output/
+ops/internal/

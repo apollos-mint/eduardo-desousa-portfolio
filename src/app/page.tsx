@@ -1,4 +1,4 @@
-import SwissB2BAdvisory, { SupportedLanguage } from '@/components/b2b/SwissB2BAdvisory';
+import ImperiaHomeHub from '@/components/imperia/ImperiaHomeHub';
 
 export default async function RootPage({
   searchParams,
@@ -6,8 +6,8 @@ export default async function RootPage({
   searchParams: Promise<{ lang?: string }>;
 }) {
   const resolved = await searchParams;
-  const lang = resolved?.lang as SupportedLanguage | undefined;
-  return <SwissB2BAdvisory initialLanguage={lang} />;
+  const lang = resolved?.lang || 'es';
+  return <ImperiaHomeHub initialLanguage={lang} />;
 }
 
 

@@ -37,6 +37,7 @@ import {
   Scale
 } from 'lucide-react';
 import InfiniteBrandMarquee from '@/components/ui/InfiniteBrandMarquee';
+import DeSousaOpsLogo from '@/components/ui/DeSousaOpsLogo';
 import { Locale } from '@/types';
 
 import {
@@ -342,27 +343,8 @@ export default function SwissB2BAdvisory({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 gap-3 sm:gap-4">
             {/* Brand Monogram & Wordmark */}
-            <a href="#hero" className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] rounded-lg p-1 -ml-1 transition-colors">
-              <div className="relative shrink-0 w-[46px] h-[46px] sm:w-[54px] sm:h-[54px] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-                <Image
-                  src="/images/es-monogram-hd.png"
-                  alt="De Sousa Ops Monogram"
-                  width={54}
-                  height={54}
-                  unoptimized
-                  className="w-full h-full object-contain filter drop-shadow-[0_2px_4px_rgba(4,11,20,0.18)]"
-                  style={{ imageRendering: '-webkit-optimize-contrast' }}
-                  priority
-                />
-              </div>
-              <div className="flex flex-col shrink-0">
-                <span className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-[#040B14] group-hover:text-[#0066CC] transition-colors uppercase leading-none sm:leading-tight">
-                  De Sousa Ops
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-500 uppercase whitespace-nowrap mt-0.5">
-                  {t.nav_brand_sub_title}
-                </span>
-              </div>
+            <a href="#hero" className="flex items-center shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066CC] rounded-lg p-1 -ml-1 transition-colors">
+              <DeSousaOpsLogo variant="light" subtitle={t.nav_brand_sub_title} />
             </a>
 
             {/* Desktop Navigation Links (Visible on xl: >= 1280px to prevent crowding/cutting off CTA on 1024-1279px screens) */}

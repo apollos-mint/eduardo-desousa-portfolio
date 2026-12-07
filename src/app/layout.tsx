@@ -112,7 +112,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Eduardo de Sousa | European Industrial Operations & Direct Sourcing Advisory',
     description:
-      'Direct sourcing disintermediation, factory-gate procurement, modular housing manufacturing scale, and ASML cleanroom quality leadership.',
+      'Direct sourcing disintermediation, factory-gate procurement, High-Tech Semiconductor Packaging Preparation (HQ Pack/ASML ecosystem), and OptiAsset CMMS leadership.',
     images: [
       'https://desousaops.vercel.app/opengraph-image',
       'https://desousaops.vercel.app/og-image.png',
@@ -124,8 +124,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#051C2C',
-  colorScheme: 'light',
+  themeColor: '#020617',
+  colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -141,17 +141,17 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
-      style={{ backgroundColor: '#ffffff', colorScheme: 'light' }}
+      style={{ backgroundColor: '#020617', colorScheme: 'dark' }}
     >
       <head>
-        <meta name="color-scheme" content="light" />
+        <meta name="color-scheme" content="dark" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  document.documentElement.style.backgroundColor = '#ffffff';
-                  document.documentElement.style.colorScheme = 'light';
+                  document.documentElement.style.backgroundColor = '#020617';
+                  document.documentElement.style.colorScheme = 'dark';
                 } catch (e) {}
               })();
             `,
@@ -210,7 +210,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="text-slate-900 bg-white antialiased min-h-screen selection:bg-[#0066CC] selection:text-white font-sans"
+        className="text-white bg-slate-950 antialiased min-h-screen selection:bg-sky-500/30 selection:text-white font-sans"
       >
         {children}
         <Analytics />

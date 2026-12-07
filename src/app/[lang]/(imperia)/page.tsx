@@ -1,9 +1,8 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { Locale } from '@/types';
 import { isValidLocale, getAllStaticLocaleParams } from '@/lib/i18n';
-import { getCVData } from '@/data/cv-data';
-import SwissB2BAdvisory, { SupportedLanguage } from '@/components/b2b/SwissB2BAdvisory';
+import ImperiaHomeHub from '@/components/imperia/ImperiaHomeHub';
+import { getImperiaCopy } from '@/data/imperia-locales';
 
 export function generateStaticParams() {
   return getAllStaticLocaleParams();
@@ -18,10 +17,10 @@ export async function generateMetadata({
   const lang = resolvedParams.lang;
   if (!isValidLocale(lang)) return {};
 
-  const cvData = getCVData(lang as Locale);
+  const meta = getImperiaCopy(lang).meta;
   return {
-    title: `${cvData.personal.fullName} | Senior Operations & Supply Chain Advisory`,
-    description: cvData.personal.summary.replace(/\n+/g, ' '),
+    title: meta.siteTitle,
+    description: meta.siteDescription,
     alternates: {
       canonical: `/${lang}`,
       languages: {
@@ -49,5 +48,5 @@ export default async function LocalizedHomePage({
     notFound();
   }
 
-  return <SwissB2BAdvisory initialLanguage={lang as SupportedLanguage} />;
+  return <ImperiaHomeHub initialLanguage={lang} />;
 }
