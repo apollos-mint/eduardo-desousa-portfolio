@@ -9,6 +9,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import {
   SourcingComparatorWidget,
   OptiAssetTestWidget,
@@ -32,20 +33,26 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
-            <Layers className="w-3.5 h-3.5 text-sky-400" />
-            <span>{t.kicker}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            {t.title}
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            {t.subtitle}
-          </p>
+          <ScrollReveal variant="blur-up" delay={0} duration={650}>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
+              <Layers className="w-3.5 h-3.5 text-sky-400" />
+              <span>{t.kicker}</span>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal variant="blur-up" delay={90} duration={720}>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              {t.title}
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal variant="fade-up" delay={170} duration={700}>
+            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+              {t.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
         {/* Tab Switcher Bar */}
-        <div className="flex justify-center">
+        <ScrollReveal variant="scale-up" delay={210} duration={680} className="flex justify-center">
           <div className="inline-flex p-1.5 rounded-full bg-slate-900/90 border border-white/10 backdrop-blur-xl shadow-xl max-w-full overflow-x-auto">
             {t.pillars.map((pillar, idx) => (
               <button
@@ -70,13 +77,13 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
               </button>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* 2-Column Split: Accordion (Left) + Interactive Visual Mockup (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
           
           {/* Left Column: 4-Point Accordion */}
-          <div className="lg:col-span-5 space-y-3">
+          <ScrollReveal variant="slide-left" delay={120} duration={750} className="lg:col-span-5 space-y-3">
             <div className="pb-2">
               <span className="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">
                 {currentPillar.name}
@@ -137,10 +144,10 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Visual Cockpit & Mockup Card */}
-          <div className="lg:col-span-7">
+          <ScrollReveal variant="slide-right" delay={200} duration={780} className="lg:col-span-7">
             <div className="rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
               
               {/* Card Header Bar */}
@@ -159,9 +166,11 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
               </div>
 
               {/* Interactive Widgets per Priority Pillar (1: Sourcing, 2: OptiAsset Test, 3: Downtime Calculator) */}
-              {activeTab === 0 && <SourcingComparatorWidget lang={lang} />}
-              {activeTab === 1 && <OptiAssetTestWidget lang={lang} />}
-              {activeTab === 2 && <DowntimeCostCalculatorWidget lang={lang} />}
+              <div key={activeTab} className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+                {activeTab === 0 && <SourcingComparatorWidget lang={lang} />}
+                {activeTab === 1 && <OptiAssetTestWidget lang={lang} />}
+                {activeTab === 2 && <DowntimeCostCalculatorWidget lang={lang} />}
+              </div>
 
               {/* Bottom Quick Action */}
               <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
@@ -177,7 +186,7 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
               </div>
 
             </div>
-          </div>
+          </ScrollReveal>
 
         </div>
 

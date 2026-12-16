@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Shield, ChevronRight } from 'lucide-react';
 import RotatingText from './RotatingText';
 import HomeHeroPrompt from './HomeHeroPrompt';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
 
 interface ImperiaHeroProps {
@@ -147,47 +148,55 @@ export default function ImperiaHero({ lang = 'es' }: ImperiaHeroProps) {
       {/* Hero Content */}
       <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center space-y-6">
         {/* Eyebrow Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neutral-950/80 border border-white/15 text-neutral-200 text-xs font-mono uppercase tracking-widest backdrop-blur-md shadow-lg">
-          <Shield className="w-3.5 h-3.5 text-sky-400" />
-          <span>{t.eyebrow}</span>
-        </div>
+        <ScrollReveal variant="blur-up" delay={0} duration={650} immediate>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neutral-950/80 border border-white/15 text-neutral-200 text-xs font-mono uppercase tracking-widest backdrop-blur-md shadow-lg">
+            <Shield className="w-3.5 h-3.5 text-sky-400" />
+            <span>{t.eyebrow}</span>
+          </div>
+        </ScrollReveal>
 
         {/* Dynamic Main Headline */}
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl drop-shadow-md">
-          {t.headlinePrefix}{' '}
-          <br className="hidden sm:inline" />
-          <RotatingText words={t.rotatingPhrases} />
-        </h1>
+        <ScrollReveal variant="blur-up" delay={90} duration={750} immediate>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl drop-shadow-md">
+            {t.headlinePrefix}{' '}
+            <br className="hidden sm:inline" />
+            <RotatingText words={t.rotatingPhrases} />
+          </h1>
+        </ScrollReveal>
 
         {/* Subtitle */}
-        <p className="text-base sm:text-lg text-neutral-200 max-w-2xl font-normal leading-relaxed drop-shadow-sm">
-          {t.subtitleLine1}
-          <span className="text-white font-medium block mt-1">
-            {t.subtitleLine2}
-          </span>
-        </p>
+        <ScrollReveal variant="fade-up" delay={180} duration={720} immediate>
+          <p className="text-base sm:text-lg text-neutral-200 max-w-2xl font-normal leading-relaxed drop-shadow-sm">
+            {t.subtitleLine1}
+            <span className="text-white font-medium block mt-1">
+              {t.subtitleLine2}
+            </span>
+          </p>
+        </ScrollReveal>
 
         {/* Action CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href={`/${lang}/book`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 hover:bg-slate-200 font-semibold text-sm transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02] cursor-pointer"
-          >
-            <span>{t.ctaBook}</span>
-            <ChevronRight className="w-4 h-4 text-blue-600" />
-          </Link>
-          <Link
-            href={`/${lang}/industries`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-white font-medium text-sm border border-white/15 backdrop-blur-md transition-all cursor-pointer"
-          >
-            <span>{t.ctaSecondary}</span>
-          </Link>
-        </div>
+        <ScrollReveal variant="fade-up" delay={260} duration={700} immediate>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              href={`/${lang}/book`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 hover:bg-slate-200 font-semibold text-sm transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02] cursor-pointer"
+            >
+              <span>{t.ctaBook}</span>
+              <ChevronRight className="w-4 h-4 text-blue-600" />
+            </Link>
+            <Link
+              href={`/${lang}/industries`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-white font-medium text-sm border border-white/15 backdrop-blur-md transition-all cursor-pointer"
+            >
+              <span>{t.ctaSecondary}</span>
+            </Link>
+          </div>
+        </ScrollReveal>
 
         {/* Interactive AI Prompt Card */}
-        <div className="w-full pt-4">
+        <ScrollReveal variant="scale-up" delay={340} duration={800} immediate className="w-full pt-4">
           <HomeHeroPrompt lang={lang} />
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

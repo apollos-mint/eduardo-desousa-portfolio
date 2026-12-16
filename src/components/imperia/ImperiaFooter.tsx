@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Shield, Mail, Calendar } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import DeSousaOpsLogo from '@/components/ui/DeSousaOpsLogo';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
   const copy = getImperiaCopy(lang);
@@ -16,7 +17,7 @@ export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
         {/* Top 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Info */}
-          <div className="space-y-4 md:col-span-1">
+          <ScrollReveal variant="fade-up" delay={0} duration={700} className="space-y-4 md:col-span-1">
             <Link href={`/${lang}`} className="inline-flex group">
               <DeSousaOpsLogo variant="dark" subtitle={copy.header.brandSub} size="sm" />
             </Link>
@@ -29,10 +30,10 @@ export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
               <Shield className="w-3.5 h-3.5 shrink-0" />
               <span>{t.directBadge}</span>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Solutions & Verticals Links */}
-          <div className="space-y-3">
+          <ScrollReveal variant="fade-up" delay={90} duration={700} className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">
               {t.solutionsHeading}
             </h4>
@@ -68,10 +69,10 @@ export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
                 </Link>
               </li>
             </ul>
-          </div>
+          </ScrollReveal>
 
           {/* Validation & Credentials */}
-          <div className="space-y-3">
+          <ScrollReveal variant="fade-up" delay={170} duration={700} className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-slate-300 font-semibold">
               {t.credentialsHeading}
             </h4>
@@ -80,10 +81,10 @@ export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
                 <li key={cred}>{cred}</li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
 
           {/* Direct Contact & Booking */}
-          <div className="space-y-3">
+          <ScrollReveal variant="fade-up" delay={250} duration={700} className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-slate-300 font-semibold">
               {t.contactHeading}
             </h4>
@@ -123,7 +124,7 @@ export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
                 </a>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Bottom Bar */}

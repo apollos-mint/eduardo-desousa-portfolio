@@ -4,6 +4,7 @@ import React from 'react';
 import { Building2, Ship } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import BrandLogo from '@/components/ui/BrandLogos';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 function BrandTickerTrack({
   items,
@@ -45,42 +46,48 @@ export default function ImperiaTrustStrip({ lang = 'es' }: { lang?: string }) {
     <section className="relative z-10 w-full -mt-12 pt-10 pb-16 bg-transparent overflow-x-clip">
       <div className="relative z-10 w-full max-w-[1780px] mx-auto px-3 sm:px-6 space-y-8">
         {/* Verified Track Record Header — Flush-Left, Editorial Typography */}
-        <div className="text-left space-y-1.5 px-1 sm:px-2">
-          <h2 className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-200 font-semibold">
-            {t.title}
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 font-normal tracking-tight">
-            {t.subtitle}
-          </p>
-        </div>
+        <ScrollReveal variant="fade-up" delay={40} duration={700}>
+          <div className="text-left space-y-1.5 px-1 sm:px-2">
+            <h2 className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-200 font-semibold">
+              {t.title}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-400 font-normal tracking-tight">
+              {t.subtitle}
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Wide Double Branded Tickers — Native Void Background, Pure Official Logos */}
         <div className="space-y-6">
           {/* Row 1: Verified Plants, Aerospace & High-Tech Ecosystem */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-sky-400/80 px-1 sm:px-2">
-              <Building2 className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.row1Label}</span>
+          <ScrollReveal variant="fade-up" delay={140} duration={750}>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-sky-400/80 px-1 sm:px-2">
+                <Building2 className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.row1Label}</span>
+              </div>
+              <BrandTickerTrack
+                items={t.row1}
+                direction="left"
+                durationSeconds={54}
+              />
             </div>
-            <BrandTickerTrack
-              items={t.row1}
-              direction="left"
-              durationSeconds={54}
-            />
-          </div>
+          </ScrollReveal>
 
           {/* Row 2: Global Logistics & Maritime Carriers */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-400/80 px-1 sm:px-2">
-              <Ship className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.row2Label}</span>
+          <ScrollReveal variant="fade-up" delay={240} duration={750}>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-400/80 px-1 sm:px-2">
+                <Ship className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.row2Label}</span>
+              </div>
+              <BrandTickerTrack
+                items={t.row2}
+                direction="right"
+                durationSeconds={44}
+              />
             </div>
-            <BrandTickerTrack
-              items={t.row2}
-              direction="right"
-              durationSeconds={44}
-            />
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
