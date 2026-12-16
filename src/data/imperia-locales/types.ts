@@ -26,6 +26,13 @@ export interface ImperiaDictionary {
       systemsTitle: string;
       systemsDesc: string;
     };
+    industriesMenu: {
+      sectorsTitle: string;
+      pillarsTitle: string;
+      digitalizationTitle: string;
+      viewAllSectors: string;
+      sectors: string[];
+    };
   };
   hero: {
     eyebrow: string;

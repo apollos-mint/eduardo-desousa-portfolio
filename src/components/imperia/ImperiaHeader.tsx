@@ -15,6 +15,13 @@ import {
   Sparkles,
   Factory,
   BookOpen,
+  Building2,
+  Utensils,
+  FlaskConical,
+  Bot,
+  Car,
+  Ship,
+  ArrowRight,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
 
@@ -36,6 +43,7 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [industriesOpen, setIndustriesOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const pathname = usePathname() || `/${currentLang}`;
 
@@ -61,10 +69,12 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#030407]/90 backdrop-blur-2xl shadow-2xl py-2.5'
-          : 'bg-[#030407]/35 backdrop-blur-md py-3.5'
+      onMouseLeave={() => {
+        setServicesOpen(false);
+        setIndustriesOpen(false);
+      }}
+      className={`fixed top-0 left-0 right-0 z-50 bg-[#030407] border-b border-white/10 transition-all duration-300 ${
+        isScrolled ? 'shadow-2xl py-2.5' : 'py-3.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -76,14 +86,20 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1">
-            {/* Services Dropdown */}
+            {/* Services Dropdown Trigger */}
             <div
               className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseEnter={() => {
+                setServicesOpen(true);
+                setIndustriesOpen(false);
+              }}
             >
               <button
                 type="button"
+                onClick={() => {
+                  setServicesOpen(!servicesOpen);
+                  setIndustriesOpen(false);
+                }}
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>{t.services}</span>
@@ -93,74 +109,31 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
                   }`}
                 />
               </button>
-
-              {servicesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-96 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-white/10 p-3 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-200">
-                  <Link
-                    href={`/${currentLang}/services/direct-factory-sourcing`}
-                    onClick={() => setServicesOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-900/80 transition-colors group"
-                  >
-                    <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400 group-hover:bg-sky-500/20 transition-colors">
-                      <Globe className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-white group-hover:text-sky-300">
-                        {t.pillars.sourcingTitle}
-                      </div>
-                      <div className="text-[11px] text-slate-400 leading-snug">
-                        {t.pillars.sourcingDesc}
-                      </div>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href={`/${currentLang}/services/operations-systems-cmms`}
-                    onClick={() => setServicesOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-900/80 transition-colors group"
-                  >
-                    <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20 transition-colors">
-                      <Cpu className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-white group-hover:text-blue-300">
-                        {t.pillars.systemsTitle}
-                      </div>
-                      <div className="text-[11px] text-slate-400 leading-snug">
-                        {t.pillars.systemsDesc}
-                      </div>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href={`/${currentLang}/services/operational-quality`}
-                    onClick={() => setServicesOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-900/80 transition-colors group"
-                  >
-                    <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20 transition-colors">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-white group-hover:text-emerald-300">
-                        {t.pillars.qualityTitle}
-                      </div>
-                      <div className="text-[11px] text-slate-400 leading-snug">
-                        {t.pillars.qualityDesc}
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              )}
             </div>
 
-            <Link
-              href={`/${currentLang}/industries`}
-              className={`px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${navActive(
-                'industries',
-              )}`}
+            {/* Industries Dropdown Trigger */}
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setIndustriesOpen(true);
+                setServicesOpen(false);
+              }}
             >
-              {t.industries}
-            </Link>
+              <Link
+                href={`/${currentLang}/industries`}
+                onClick={() => setIndustriesOpen(false)}
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${navActive(
+                  'industries',
+                )}`}
+              >
+                <span>{t.industries}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    industriesOpen ? 'rotate-180 text-sky-400' : ''
+                  }`}
+                />
+              </Link>
+            </div>
 
             <Link
               href={`/${currentLang}/resources`}
@@ -257,6 +230,169 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
           </button>
         </div>
       </div>
+
+      {/* Full-Width Semi-Transparent Mega Menu: Services (directly below solid header) */}
+      {servicesOpen && (
+        <div className="hidden lg:block absolute left-0 right-0 top-full w-full bg-[#030407]/75 backdrop-blur-2xl border-b border-white/15 shadow-2xl animate-in fade-in slide-in-from-top-1 duration-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div className="grid grid-cols-3 gap-4">
+              <Link
+                href={`/${currentLang}/services/direct-factory-sourcing`}
+                onClick={() => setServicesOpen(false)}
+                className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+              >
+                <div className="p-2.5 rounded-xl bg-sky-500/15 text-sky-400 group-hover:bg-sky-500/25 transition-colors shrink-0">
+                  <Globe className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-white group-hover:text-sky-300">
+                    {t.pillars.sourcingTitle}
+                  </div>
+                  <div className="text-xs text-slate-300/85 leading-relaxed mt-1">
+                    {t.pillars.sourcingDesc}
+                  </div>
+                </div>
+              </Link>
+
+              <Link
+                href={`/${currentLang}/services/operations-systems-cmms`}
+                onClick={() => setServicesOpen(false)}
+                className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+              >
+                <div className="p-2.5 rounded-xl bg-blue-500/15 text-blue-400 group-hover:bg-blue-500/25 transition-colors shrink-0">
+                  <Cpu className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-white group-hover:text-blue-300">
+                    {t.pillars.systemsTitle}
+                  </div>
+                  <div className="text-xs text-slate-300/85 leading-relaxed mt-1">
+                    {t.pillars.systemsDesc}
+                  </div>
+                </div>
+              </Link>
+
+              <Link
+                href={`/${currentLang}/services/operational-quality`}
+                onClick={() => setServicesOpen(false)}
+                className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+              >
+                <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 group-hover:bg-emerald-500/25 transition-colors shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-white group-hover:text-emerald-300">
+                    {t.pillars.qualityTitle}
+                  </div>
+                  <div className="text-xs text-slate-300/85 leading-relaxed mt-1">
+                    {t.pillars.qualityDesc}
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-Width Semi-Transparent Mega Menu: Industries (9 Sectors + Core Pillars) */}
+      {industriesOpen && (
+        <div className="hidden lg:block absolute left-0 right-0 top-full w-full bg-[#030407]/75 backdrop-blur-2xl border-b border-white/15 shadow-2xl animate-in fade-in slide-in-from-top-1 duration-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div className="grid grid-cols-12 gap-6">
+              {/* Left: 9 Localized Industrial Verticals */}
+              <div className="col-span-7 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                    {t.industriesMenu.sectorsTitle}
+                  </span>
+                  <Link
+                    href={`/${currentLang}/industries`}
+                    onClick={() => setIndustriesOpen(false)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors"
+                  >
+                    <span>{t.industriesMenu.viewAllSectors}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2.5">
+                  {t.industriesMenu.sectors.map((sectorLabel, idx) => {
+                    const sectorIcons = [
+                      Building2,
+                      Utensils,
+                      Factory,
+                      Cpu,
+                      FlaskConical,
+                      Bot,
+                      Car,
+                      Ship,
+                      Sparkles,
+                    ];
+                    const SectorIcon = sectorIcons[idx] || Factory;
+                    return (
+                      <Link
+                        key={sectorLabel}
+                        href={`/${currentLang}/industries`}
+                        onClick={() => setIndustriesOpen(false)}
+                        className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+                      >
+                        <div className="p-1.5 rounded-lg bg-sky-500/15 text-sky-400 group-hover:text-sky-300 shrink-0">
+                          <SectorIcon className="w-4 h-4" />
+                        </div>
+                        <span className="text-xs font-medium text-slate-100 group-hover:text-white leading-tight">
+                          {sectorLabel}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right: Core Pillars & Digitalization / Automation */}
+              <div className="col-span-5 border-l border-white/10 pl-6 space-y-3">
+                <span className="block text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                  {t.industriesMenu.pillarsTitle}
+                </span>
+
+                <div className="space-y-2">
+                  <Link
+                    href={`/${currentLang}/services/direct-factory-sourcing`}
+                    onClick={() => setIndustriesOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+                  >
+                    <Globe className="w-4 h-4 text-sky-400 shrink-0" />
+                    <span className="text-xs font-semibold text-white group-hover:text-sky-300">
+                      {t.pillars.sourcingTitle}
+                    </span>
+                  </Link>
+
+                  <Link
+                    href={`/${currentLang}/services/operations-systems-cmms`}
+                    onClick={() => setIndustriesOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+                  >
+                    <Cpu className="w-4 h-4 text-blue-400 shrink-0" />
+                    <span className="text-xs font-semibold text-white group-hover:text-blue-300">
+                      {t.industriesMenu.digitalizationTitle}
+                    </span>
+                  </Link>
+
+                  <Link
+                    href={`/${currentLang}/services/operational-quality`}
+                    onClick={() => setIndustriesOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors group"
+                  >
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span className="text-xs font-semibold text-white group-hover:text-emerald-300">
+                      {t.pillars.qualityTitle}
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
