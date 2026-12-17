@@ -148,7 +148,7 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
 
           {/* Right Column: Visual Cockpit & Mockup Card */}
           <ScrollReveal variant="slide-right" delay={200} duration={780} className="lg:col-span-7">
-            <div className="rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
+            <div className="rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-2xl p-3.5 sm:p-6 shadow-2xl relative overflow-hidden">
               
               {/* Card Header Bar */}
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">

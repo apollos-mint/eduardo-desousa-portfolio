@@ -23,8 +23,8 @@ export const nl: ImperiaDictionary = {
       sourcingDesc: 'Directe desintermediatie in China en India (-40% tot -75% BOM), PSI/CLI-audits en 30/70 B/L-contracten.',
       systemsTitle: 'Procesdigitalisering & Optimalisatie',
       systemsDesc: 'OptiAsset dual PostgreSQL/MSSQL CMMS, ISAH ERP-tracering en hightech halfgeleiderverpakking (HQ Pack/ASML).',
-      qualityTitle: 'Fractional Operations Leiderschap',
-      qualityDesc: 'Operationele leiding op de vloer, Lean Six Sigma Black Belt, DMAIC-sprints, 8D-beheersing en digitale koppelcontrole.',
+      qualityTitle: 'Operationele Optimalisatie',
+      qualityDesc: 'Operationele optimalisatie op de vloer, Lean Six Sigma Black Belt, DMAIC-sprints, 8D-beheersing en digitale koppelcontrole.',
     },
     industriesMenu: {
       sectorsTitle: 'Industrieën & Sectoren',
@@ -45,8 +45,8 @@ export const nl: ImperiaDictionary = {
     },
   },
   hero: {
-    eyebrow: 'Wereldwijde Inkoop, Procesdigitalisering & Fractional Operations',
-    headlinePrefix: 'Werkvloerdiscipline en techniek die',
+    eyebrow: 'Wereldwijde Inkoop, Procesdigitalisering & Operationele Optimalisatie',
+    headlinePrefix: 'Operationele discipline en optimalisatie die',
     rotatingPhrases: [
       'BOM-kosten met 40% tot 75% verlagen',
       'processen digitaliseren met OptiAsset CMMS',
@@ -113,16 +113,16 @@ export const nl: ImperiaDictionary = {
         },
       },
       {
-        label: 'Fractional Ops / 8D',
+        label: 'Optimalisatie / 8D',
         query: 'We hebben 4,5% uitval op een assemblagelijn en terugkerende montagefouten vertragen klantleveringen.',
         result: {
-          category: 'Fractional Operations Leiderschap',
-          headline: 'Fractional Operations Leiding, 8D-Beheersing & DMAIC-Uitrol',
+          category: 'Operationele Optimalisatie',
+          headline: 'Operationele Optimalisatie, 8D-Beheersing & DMAIC-Uitrol',
           phase1: 'D3-beheersing binnen 24 uur: directe quarantaine van verdachte batches, WIP-segregatie en omgekeerde traceerbaarheid per werkstation.',
           phase2: 'Oorzaakanalyse (D4/D5): 5-Why en Ishikawa-visgraatanalyse, digitale koppelcontrole en tolerantie-audit.',
           phase3: 'Standaardisatie (D6/D7): visuele SOP’s en Single Point Lessons (SPL) op de werkplek om herhaling structureel te blokkeren.',
           roiEstimate: 'Verwachte daling van uitval van 4,5% naar <1,2% binnen 30 dagen met direct margeherstel.',
-          recommendedEngagement: 'Fractional Head of Operations (€6.800/mnd) of Fabrieksaudit',
+          recommendedEngagement: 'Maandelijkse Operationele Optimalisatie (€6.800/mnd) of Fabrieksaudit',
         },
       },
     ],
@@ -160,7 +160,7 @@ export const nl: ImperiaDictionary = {
   },
   planning: {
     kicker: 'INTERVENTIE-ARCHITECTUUR',
-    title: 'Wereldwijde inkoop, procesdigitalisering en fractional operations leiderschap',
+    title: 'Wereldwijde inkoop, procesdigitalisering en operationele optimalisatie',
     subtitle: 'Vergelijk actuele fabrieksprijzen, test OptiAsset CMMS live en bereken stilstandkosten op uw werkvloer.',
     liveTelemetry: 'INTERACTIEVE WIDGET',
     viewFullDetail: 'Bekijk volledige technische details',
@@ -195,12 +195,12 @@ export const nl: ImperiaDictionary = {
       },
       {
         id: 'quality',
-        name: 'Fractional Operations Leiderschap',
-        subtitle: 'Operationele aansturing op de werkvloer, Lean Six Sigma Black Belt, DMAIC & 8D',
+        name: 'Operationele Optimalisatie',
+        subtitle: 'Operationele optimalisatie op de werkvloer, Lean Six Sigma Black Belt, DMAIC & 8D',
         badge: 'DMAIC & 8D',
         link: '/services/operational-quality',
         features: [
-          { title: 'Fractional COO / Plant Leiderschap', description: 'Directe aansturing (€6.800/mnd) om lijnproductiviteit te stabiliseren, uitval terug te dringen en inkoop te koppelen.' },
+          { title: 'Operationele Optimalisatie Zonder Vaste Lasten', description: 'Directe ondersteuning op de werkvloer (€6.800/mnd) om lijnproductiviteit te stabiliseren, uitval terug te dringen en inkoop te koppelen.' },
           { title: 'Snel 8D-Beheersingsprotocol', description: 'D3-quarantaine binnen 24 uur, 5-Why / Ishikawa oorzaakanalyse en structurele corrigerende maatregelen.' },
           { title: 'Digitale Koppelkalibratie & 14-Daagse DMAIC', description: 'Nauwkeurige koppelcontrole, statistische procesbeheersing (SPC) en gestructureerde tweeweekse sprints.' },
           { title: 'Visuele SOP’s & Single Point Lessons', description: 'Heldere werkplekstandaarden die kwaliteitsafwijkingen tussen wisselende ploegendiensten wegnemen.' },
@@ -267,7 +267,7 @@ export const nl: ImperiaDictionary = {
     card3Footer: 'Koppelbaar met SAP, ISAH en Dynamics ERP.',
     card4Badge: 'VASTE OPLEVERINGEN',
     card4Title: 'Productgestuurde 14-daagse sprints met helder financieel rendement',
-    card4Desc: 'Vermijd open nacalculatie per uur. Kies vaste pakketten: Operationele Sprint 14 Dagen (€5.500), Fractional Head of Operations (€6.800/mnd) of Fabrieksaudit op Locatie (€7.500). Zien we geen meetbare winst, dan stoppen we.',
+    card4Desc: 'Vermijd open nacalculatie per uur. Kies vaste pakketten: Operationele Sprint 14 Dagen (€5.500), Maandelijkse Operationele Optimalisatie (€6.800/mnd) of Fabrieksaudit op Locatie (€7.500). Zien we geen meetbare winst, dan stoppen we.',
     card4Tag1: '• Gemiddelde terugverdientijd < 30 dagen',
     card4Tag2: '• Contractueel vastgelegde resultaten',
     card4Cta: 'Bekijk tarieven en voorwaarden',
@@ -302,7 +302,7 @@ export const nl: ImperiaDictionary = {
         description: 'Technische verpakkingsvoorbereiding en elektromechanische sub-assemblage bij HQ Pack (Tier 2/3-leverancier in het ASML-lithografie-ecosysteem). Pre-cleanroom voorbereiding, bedradingsdiagnose, TÜV-lierherkeuring en ISAH ERP-lottracering vóór cleanroomtoegang.',
       },
       {
-        title: 'Fractional Ops & OEM Kwaliteit — VDL Nedcar',
+        title: 'Operationele Optimalisatie & OEM Kwaliteit — VDL Nedcar',
         location: 'Born, Nederland',
         role: 'Kwaliteitscontrole & Bewegende Assemblagelijn (BMW / MINI)',
         metrics: [
@@ -315,7 +315,7 @@ export const nl: ImperiaDictionary = {
     ],
   },
   footer: {
-    description: 'Wereldwijde directe fabrieksinkoop, procesdigitalisering (OptiAsset CMMS) en fractional operations leiderschap voor Europese maakbedrijven (€10M–€100M).',
+    description: 'Wereldwijde directe fabrieksinkoop, procesdigitalisering (OptiAsset CMMS) en operationele optimalisatie voor Europese maakbedrijven (€10M–€100M).',
     directBadge: 'Directe operationele uitvoering — zonder bureautoeslag',
     solutionsHeading: 'Oplossingen & Sectoren',
     credentialsHeading: 'Werkvloer-Referenties',
@@ -326,7 +326,7 @@ export const nl: ImperiaDictionary = {
     credentials: [
       '• Directe Inkoop China & India (-75% BOM) & FCL-vracht',
       '• OptiAsset CMMS & HQ Pack (ASML Ecosysteem / ERP ISAH)',
-      '• Fractional Operations & Lean Six Sigma Black Belt (DMAIC)',
+      '• Operationele Optimalisatie & Lean Six Sigma Black Belt (DMAIC)',
       '• VDL Nedcar (BMW & MINI Lijn)',
       '• Bachelor Operaties & Managementprocessen',
       '• Supply Chain Management (TU München)',
@@ -334,7 +334,7 @@ export const nl: ImperiaDictionary = {
     links: {
       sourcing: 'Wereldwijde Inkoop (China & India)',
       systems: 'Procesdigitalisering & OptiAsset CMMS',
-      quality: 'Fractional Operations Leiderschap (DMAIC)',
+      quality: 'Operationele Optimalisatie (DMAIC)',
       industries: 'Industrieën & Verticals',
       resources: 'Bronnen & ROI-Calculators',
       copilot: 'AI Triage Copilot (Vrije Toegang)',
@@ -616,8 +616,8 @@ export const nl: ImperiaDictionary = {
           cta: 'Boek Sprint 14 Dagen',
         },
         {
-          name: 'Fractional Head of Operations', price: '€6.800', frequency: 'per maand (min. 3 mnd)', badge: 'DOORLOPENDE LEIDING & CMMS', highlight: false,
-          description: 'Deeltijd operationeel leiderschap voor fabrieken die continu kwaliteitsborging, Azië-inkoop en CMMS-digitalisering nodig hebben zonder voltijdse directiekosten.',
+          name: 'Maandelijkse Operationele Optimalisatie', price: '€6.800', frequency: 'per maand (min. 3 mnd)', badge: 'CONTINUE VERBETERING & CMMS', highlight: false,
+          description: 'Doorlopende operationele optimalisatie voor fabrieken die continu kwaliteitsborging, Azië-inkoop en CMMS-digitalisering nodig hebben zonder voltijdse directiekosten.',
           deliverables: [
             'Doorlopende aansturing van kwaliteit, werkvloer en supply chain',
             'Uitrol en beheer van OptiAsset CMMS (dual PostgreSQL/MSSQL)',

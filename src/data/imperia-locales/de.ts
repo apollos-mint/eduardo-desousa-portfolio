@@ -23,8 +23,8 @@ export const de: ImperiaDictionary = {
       sourcingDesc: 'Direkte Werkverträge in China & Indien (-40% bis -75% BOM), PSI/CLI-Prüfungen und 30/70 B/L.',
       systemsTitle: 'Prozessdigitalisierung & Optimierung',
       systemsDesc: 'OptiAsset Dual PostgreSQL/MSSQL CMMS, ISAH ERP-Chargenverfolgung & Verpackungsvorbereitung (HQ Pack/ASML).',
-      qualityTitle: 'Fractional Operations Leitung',
-      qualityDesc: 'Operative Werksführung, Lean Six Sigma Black Belt, DMAIC, 8D-Soforteindämmung & digitale Drehmomentprüfung.',
+      qualityTitle: 'Operative Optimierung',
+      qualityDesc: 'Operative Optimierung vor Ort, Lean Six Sigma Black Belt, DMAIC, 8D-Soforteindämmung & digitale Drehmomentprüfung.',
     },
     industriesMenu: {
       sectorsTitle: 'Branchen & Sektoren',
@@ -45,8 +45,8 @@ export const de: ImperiaDictionary = {
     },
   },
   hero: {
-    eyebrow: 'Global Sourcing, Prozessdigitalisierung & Fractional Operations',
-    headlinePrefix: 'Shopfloor-Disziplin und Engineering, die',
+    eyebrow: 'Global Sourcing, Prozessdigitalisierung & Operative Optimierung',
+    headlinePrefix: 'Operative Disziplin und Optimierung, die',
     rotatingPhrases: [
       'BOM-Kosten um 40% bis 75% senken',
       'Werksprozesse mit OptiAsset digitalisieren',
@@ -113,16 +113,16 @@ export const de: ImperiaDictionary = {
         },
       },
       {
-        label: 'Fractional Ops / 8D',
+        label: 'Optimierung / 8D',
         query: 'Wir haben 4,5% Ausschuss und wiederkehrende Montagefehler, die unsere Kundenlieferungen verzögern.',
         result: {
-          category: 'Fractional Operations Leitung',
-          headline: 'Fractional Werksführung, 8D-Eindämmung & DMAIC-Umsetzung',
+          category: 'Operative Optimierung',
+          headline: 'Operative Optimierung, 8D-Eindämmung & DMAIC-Umsetzung',
           phase1: '24h-D3-Soforteindämmung: Quarantäne verdächtiger Lose, WIP-Trennung und lückenlose Rückverfolgbarkeit am Arbeitsplatz.',
           phase2: 'Ursachenanalyse (D4/D5): 5-Why- und Ishikawa-Analyse, digitale Drehmomentprüfung und Toleranz-Audits.',
           phase3: 'Standardisierung (D6/D7): Visuelle SOPs und Single Point Lessons (SPL) an der Linie zur Vermeidung von Wiederholungen.',
           roiEstimate: 'Ausschussreduktion von 4,5% auf <1,2% innerhalb von 30 Tagen bei gleichzeitiger Margensicherung.',
-          recommendedEngagement: 'Fractional Head of Operations (€6.800/Monat) oder Werksaudit',
+          recommendedEngagement: 'Monatliche Operative Optimierung (€6.800/Monat) oder Werksaudit',
         },
       },
     ],
@@ -160,7 +160,7 @@ export const de: ImperiaDictionary = {
   },
   planning: {
     kicker: 'EINGRIFFSARCHITEKTUR',
-    title: 'Global Sourcing, Prozessdigitalisierung & Fractional Operations Leitung',
+    title: 'Global Sourcing, Prozessdigitalisierung & Operative Optimierung',
     subtitle: 'Werkspreise vergleichen, OptiAsset CMMS live testen und Stillstandskosten berechnen.',
     liveTelemetry: 'INTERAKTIVES WIDGET',
     viewFullDetail: 'Vollständige technische Details',
@@ -190,11 +190,11 @@ export const de: ImperiaDictionary = {
         ],
       },
       {
-        id: 'quality', name: 'Fractional Operations Leitung',
-        subtitle: 'Operative Werksführung, Lean Six Sigma Black Belt, DMAIC & 8D',
+        id: 'quality', name: 'Operative Optimierung',
+        subtitle: 'Operative Shopfloor-Optimierung, Lean Six Sigma Black Belt, DMAIC & 8D',
         badge: 'DMAIC & 8D', link: '/services/operational-quality',
         features: [
-          { title: 'Fractional Head of Operations', description: 'Direkte Werksleitung (€6.800/Monat) zur Stabilisierung des Linientakts und Ausrichtung von Einkauf und Fertigung.' },
+          { title: 'Operative Optimierung Ohne Fixkosten', description: 'Direkte Werksoptimierung (€6.800/Monat) zur Stabilisierung des Linientakts und Ausrichtung von Einkauf und Fertigung.' },
           { title: 'Schnelle 8D-Soforteindämmung', description: 'D3-Sperrung binnen 24 Stunden, 5-Why- und Ishikawa-Analyse sowie nachhaltige Abstellmaßnahmen.' },
           { title: 'Drehmomentkalibrierung & 14-Tage DMAIC', description: 'Digitale Drehmoment-Audits, statistische Prozessregelung (SPC) und strukturierte Zwei-Wochen-Sprints.' },
           { title: 'Visuelle SOPs & SPLs', description: 'Standardisierte Arbeitsanweisungen zur Qualitätssicherung über alle Schichtwechsel hinweg.' },
@@ -256,7 +256,7 @@ export const de: ImperiaDictionary = {
     card3Footer: 'Kompatibel mit SAP, ISAH und Dynamics.',
     card4Badge: 'FESTPREIS-PAKETE',
     card4Title: 'Produktisierte 14-Tage-Sprints mit transparentem ROI',
-    card4Desc: 'Vermeiden Sie offene Stundenabrechnungen. Wählen Sie klare Leistungspakete: 14-Tage-Operativsprint (€5.500), Fractional Head of Operations (€6.800/Monat) oder Vor-Ort-Werksaudit (€7.500).',
+    card4Desc: 'Vermeiden Sie offene Stundenabrechnungen. Wählen Sie klare Leistungspakete: 14-Tage-Operativsprint (€5.500), Monatliche Operative Optimierung (€6.800/Monat) oder Vor-Ort-Werksaudit (€7.500).',
     card4Tag1: '• Typischer Payback < 30 Tage',
     card4Tag2: '• Vertraglich fixierte Ergebnisse',
     card4Cta: 'Preise im Detail ansehen',
@@ -279,14 +279,14 @@ export const de: ImperiaDictionary = {
         description: 'Technische Verpackungsvorbereitung für Halbleiter und elektromechanische Baugruppen bei HQ Pack (Tier-2/3-Lieferant im ASML-Ökosystem): Vorstufen-Staging, Verkabelungsdiagnose, TÜV-Windenprüfung und ISAH-Chargenführung vor Reinraumeintritt.',
       },
       {
-        title: 'Fractional Ops & OEM-Qualität — VDL Nedcar', location: 'Born, Niederlande', role: 'Qualitätssicherung & Endmontagelinie (BMW / MINI)',
+        title: 'Operative Optimierung & OEM-Qualität — VDL Nedcar', location: 'Born, Niederlande', role: 'Qualitätssicherung & Endmontagelinie (BMW / MINI)',
         metrics: [{ label: 'Linientakt', value: '110–120 Fzg./Schicht' }, { label: 'Fehlerreduktion', value: '-15% Wiederholfehler' }, { label: 'Werkzeuge', value: '8D, FMEA, Drehmoment' }],
         description: 'Qualitätskontrolle am laufenden Band für BMW- und MINI-Plattformen. Sofortige Sperrung von Abweichungen, MES-Rückverfolgbarkeit und digitale Drehmomentkalibrierung.',
       },
     ],
   },
   footer: {
-    description: 'Globale Direktbeschaffung ab Werk, Prozessdigitalisierung (OptiAsset CMMS) und Fractional Operations Leitung für den Mittelstand (€10M–€100M).',
+    description: 'Globale Direktbeschaffung ab Werk, Prozessdigitalisierung (OptiAsset CMMS) und Operative Optimierung für den Mittelstand (€10M–€100M).',
     directBadge: 'Direktbeauftragung ohne Agenturaufschläge',
     solutionsHeading: 'Lösungen & Branchen',
     credentialsHeading: 'Werks-Referenzen',
@@ -297,7 +297,7 @@ export const de: ImperiaDictionary = {
     credentials: [
       '• Direktbeschaffung China & Indien (-75% BOM) & FCL',
       '• OptiAsset CMMS & HQ Pack (ASML-Ökosystem / ISAH)',
-      '• Fractional Operations & Lean Six Sigma Black Belt',
+      '• Operative Optimierung & Lean Six Sigma Black Belt',
       '• VDL Nedcar (BMW & MINI Linie)',
       '• B.A. Operations & Prozessmanagement',
       '• Supply Chain Mgmt (TUM München)',
@@ -305,7 +305,7 @@ export const de: ImperiaDictionary = {
     links: {
       sourcing: 'Global Sourcing (China & Indien)',
       systems: 'Prozessdigitalisierung & OptiAsset CMMS',
-      quality: 'Fractional Operations Leitung (DMAIC)',
+      quality: 'Operative Optimierung (DMAIC)',
       industries: 'Branchen & Sektoren',
       resources: 'Ressourcen & ROI-Rechner',
       copilot: 'KI-Triage-Copilot (Freier Zugang)',
@@ -587,8 +587,8 @@ export const de: ImperiaDictionary = {
           cta: '14-Tage-Sprint buchen',
         },
         {
-          name: 'Fractional Head of Operations', price: '€6.800', frequency: 'pro Monat (min. 3 Monate)', badge: 'LAUFENDE LEITUNG & CMMS', highlight: false,
-          description: 'Teilzeit-Betriebsleitung für Werke, die kontinuierliche Qualitätssteuerung, Asien-Einkauf und CMMS-Digitalisierung benötigen.',
+          name: 'Monatliche Operative Optimierung', price: '€6.800', frequency: 'pro Monat (min. 3 Monate)', badge: 'LAUFENDE OPTIMIERUNG & CMMS', highlight: false,
+          description: 'Laufende operative Optimierung für Werke, die kontinuierliche Qualitätsunterstützung, Asien-Einkauf und CMMS-Digitalisierung benötigen.',
           deliverables: [
             'Kontinuierliche Steuerung von Qualität, Werk und Lieferkette',
             'OptiAsset CMMS Einführung & Betrieb (PostgreSQL/MSSQL)',

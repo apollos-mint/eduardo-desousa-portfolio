@@ -23,8 +23,8 @@ export const pt: ImperiaDictionary = {
       sourcingDesc: 'Desintermediação direta na China e Índia (-40% a -75% BOM), auditorias PSI/CLI e contratos 30/70 B/L.',
       systemsTitle: 'Digitalização e Otimização de Processos',
       systemsDesc: 'OptiAsset CMMS dual PostgreSQL/MSSQL, rastreabilidade ERP ISAH e preparação de embalagens semicondutores (HQ Pack/ASML).',
-      qualityTitle: 'Direção Fracional de Operações',
-      qualityDesc: 'Direção operacional em planta, Lean Six Sigma Black Belt, DMAIC, contenção 8D e calibração digital de torque.',
+      qualityTitle: 'Otimização Operacional',
+      qualityDesc: 'Otimização operacional em planta, Lean Six Sigma Black Belt, DMAIC, contenção 8D e calibração digital de torque.',
     },
     industriesMenu: {
       sectorsTitle: 'Indústrias & Verticais',
@@ -45,8 +45,8 @@ export const pt: ImperiaDictionary = {
     },
   },
   hero: {
-    eyebrow: 'Sourcing Global, Digitalização de Processos e Direção Fracional',
-    headlinePrefix: 'Disciplina de chão de fábrica e engenharia que',
+    eyebrow: 'Sourcing Global, Digitalização de Processos e Otimização Operacional',
+    headlinePrefix: 'Disciplina operacional e otimização que',
     rotatingPhrases: [
       'reduzem custos de BOM em 40% a 75%',
       'digitalizam planta com OptiAsset e processos',
@@ -113,16 +113,16 @@ export const pt: ImperiaDictionary = {
         },
       },
       {
-        label: 'Direção Fracional / 8D',
+        label: 'Otimização / 8D',
         query: 'Enfrentamos 4,5% de refugo em linha e defeitos recorrentes de montagem atrasando entregas aos clientes.',
         result: {
-          category: 'Direção Fracional de Operações',
-          headline: 'Direção Fracional, Contenção Imediata 8D e Implantação DMAIC',
+          category: 'Otimização Operacional',
+          headline: 'Otimização Operacional, Contenção Imediata 8D e Implantação DMAIC',
           phase1: 'Contenção D3 em 24 horas: quarentena imediata de lotes suspeitos, segregação de WIP e rastreabilidade reversa por posto.',
           phase2: 'Isolamento da causa raiz (D4/D5): análise 5 Porquês e Ishikawa, auditoria digital de torque e verificação dimensional.',
           phase3: 'Padronização (D6/D7): implantação visual de SOPs e Single Point Lessons (SPL) nos postos para bloquear reincidências.',
           roiEstimate: 'Redução projetada de refugo de 4,5% para <1,2% em 30 dias, recuperando margem e vazão.',
-          recommendedEngagement: 'Fractional Head of Operations (€6.800/mês) ou Auditoria',
+          recommendedEngagement: 'Otimização Operacional Mensal (€6.800/mês) ou Auditoria',
         },
       },
     ],
@@ -160,7 +160,7 @@ export const pt: ImperiaDictionary = {
   },
   planning: {
     kicker: 'ARQUITETURA DE INTERVENÇÃO',
-    title: 'Sourcing global, digitalização de processos e direção fracional de operações',
+    title: 'Sourcing global, digitalização de processos e otimização operacional',
     subtitle: 'Compare preços reais de fábrica, teste o OptiAsset CMMS ao vivo e calcule o custo de paradas na sua planta.',
     liveTelemetry: 'SIMULADOR INTERATIVO',
     viewFullDetail: 'Ver detalhes técnicos completos',
@@ -195,12 +195,12 @@ export const pt: ImperiaDictionary = {
       },
       {
         id: 'quality',
-        name: 'Direção Fracional de Operações',
-        subtitle: 'Liderança operacional em linha, Lean Six Sigma Black Belt, DMAIC e contenção 8D',
+        name: 'Otimização Operacional',
+        subtitle: 'Otimização operacional em linha, Lean Six Sigma Black Belt, DMAIC e contenção 8D',
         badge: 'DMAIC & 8D',
         link: '/services/operational-quality',
         features: [
-          { title: 'Direção Fracional em Chão de Fábrica', description: 'Liderança sênior (€6.800/mês) para estabilizar cadências, eliminar refugo e alinhar compras à produção.' },
+          { title: 'Otimização Operacional em Chão de Fábrica', description: 'Intervenção sênior (€6.800/mês) para estabilizar cadências, eliminar refugo e alinhar compras à produção.' },
           { title: 'Protocolo Ágil de Contenção 8D', description: 'Quarentena D3 em menos de 24 horas, análise 5 Porquês / Ishikawa e ação corretiva definitiva.' },
           { title: 'Calibração Digital de Torque & Sprints DMAIC', description: 'Auditorias de aperto de alta precisão, controle estatístico CEP e sprints estruturados de 14 dias.' },
           { title: 'SOPs Visuais & Single Point Lessons', description: 'Padrões visuais por estação que eliminam desvios de qualidade entre turnos alternados.' },
@@ -267,7 +267,7 @@ export const pt: ImperiaDictionary = {
     card3Footer: 'Compatível com ERPs SAP, ISAH e Dynamics.',
     card4Badge: 'ENTREGÁVEIS FIXOS',
     card4Title: 'Sprints produtizados de 14 dias com retorno financeiro transparente',
-    card4Desc: 'Evite contratos abertos por hora. Escolha pacotes de escopo fechado: Sprint Operacional de 14 Dias (€5.500), Fractional Head of Operations (€6.800/mês) ou Auditoria Presencial (€7.500). Se não houver ganho mensurável, paramos.',
+    card4Desc: 'Evite contratos abertos por hora. Escolha pacotes de escopo fechado: Sprint Operacional de 14 Dias (€5.500), Otimização Operacional Mensal (€6.800/mês) ou Auditoria Presencial (€7.500). Se não houver ganho mensurável, paramos.',
     card4Tag1: '• Payback típico < 30 dias',
     card4Tag2: '• Entregáveis contratuais fixos',
     card4Cta: 'Ver preços e detalhes',
@@ -302,7 +302,7 @@ export const pt: ImperiaDictionary = {
         description: 'Preparação técnica de embalagens e submontagem eletromecânica na HQ Pack (fornecedor Tier 2/3 no ecossistema de litografia ASML). Estágio pré-cleanroom, diagnóstico elétrico, recertificação TÜV de guinchos de içamento e rastreamento de lotes no ERP ISAH antes da entrada em sala limpa.',
       },
       {
-        title: 'Direção Fracional & Qualidade OEM — VDL Nedcar',
+        title: 'Otimização Operacional & Qualidade OEM — VDL Nedcar',
         location: 'Born, Países Baixos',
         role: 'Controle de Qualidade e Operações em Linha Móvel (BMW / MINI)',
         metrics: [
@@ -315,7 +315,7 @@ export const pt: ImperiaDictionary = {
     ],
   },
   footer: {
-    description: 'Sourcing global direto de fábrica, digitalização de processos (OptiAsset CMMS) e direção fracional de operações para indústrias europeias (€10M–€100M).',
+    description: 'Sourcing global direto de fábrica, digitalização de processos (OptiAsset CMMS) e otimização operacional para indústrias europeias (€10M–€100M).',
     directBadge: 'Execução operacional direta — zero margem de agência',
     solutionsHeading: 'Soluções & Setores',
     credentialsHeading: 'Credenciais de Operação',
@@ -326,7 +326,7 @@ export const pt: ImperiaDictionary = {
     credentials: [
       '• Sourcing Direto China & Índia (-75% BOM) & Frete FCL',
       '• OptiAsset CMMS & HQ Pack (Ecossistema ASML / ERP ISAH)',
-      '• Direção Fracional & Lean Six Sigma Black Belt (DMAIC)',
+      '• Otimização Operacional & Lean Six Sigma Black Belt (DMAIC)',
       '• VDL Nedcar (Linha BMW & MINI)',
       '• Licenciatura em Operações e Processos Gerenciais',
       '• Supply Chain Management (TU Munique)',
@@ -334,7 +334,7 @@ export const pt: ImperiaDictionary = {
     links: {
       sourcing: 'Sourcing Global (China & Índia)',
       systems: 'Digitalização e Processos (OptiAsset CMMS)',
-      quality: 'Direção Fracional de Operações (DMAIC)',
+      quality: 'Otimização Operacional (DMAIC)',
       industries: 'Indústrias & Verticais',
       resources: 'Recursos & Simuladores ROI',
       copilot: 'Copilot IA de Triagem (Acesso Livre)',
@@ -616,8 +616,8 @@ export const pt: ImperiaDictionary = {
           cta: 'Contratar Sprint 14 Dias',
         },
         {
-          name: 'Fractional Head of Operations', price: '€6.800', frequency: 'por mês (mín. 3 meses)', badge: 'LIDERANÇA CONTÍNUA & CMMS', highlight: false,
-          description: 'Direção operacional fracionada para plantas que precisam de governança contínua da qualidade, compras na Ásia e digitalização CMMS sem custo de executivo integral.',
+          name: 'Otimização Operacional Mensal', price: '€6.800', frequency: 'por mês (mín. 3 meses)', badge: 'MELHORIA CONTÍNUA & CMMS', highlight: false,
+          description: 'Otimização operacional contínua para plantas que precisam de governança da qualidade, compras na Ásia e digitalização CMMS sem custo de executivo integral.',
           deliverables: [
             'Liderança contínua de qualidade, chão de fábrica e supply chain',
             'Implantação e suporte do OptiAsset CMMS (PostgreSQL/MSSQL)',

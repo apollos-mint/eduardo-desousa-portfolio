@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Database,
   AlertTriangle,
@@ -10,6 +10,9 @@ import {
   TrendingDown,
   Layers,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Package,
 } from 'lucide-react';
 
 type LangCode = 'es' | 'en' | 'de' | 'fr' | 'nl' | 'pt';
@@ -22,82 +25,269 @@ function resolveLang(lang?: string): LangCode {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 1. SOURCING GLOBAL — COMPARADOR DE PRECIOS ACTUAL VS. OPTIMIZADO           */
+/* 1. SOURCING GLOBAL — SIMULADOR DE OPTIMIZACIÓN DE COMPRAS (MOBILE-FIRST)    */
 /* -------------------------------------------------------------------------- */
-interface SourcingPreset {
-  id: string;
+type PurchaseUnitId = 'units' | 'kg' | 'sqm' | 'liters' | 'pallet' | 'containers';
+type PrecisionMode = 'standard' | 'milli';
+
+interface UnitConfig {
+  id: PurchaseUnitId;
   label: Record<LangCode, string>;
-  unit: string;
-  currentPrice: number;
-  discountPct: number;
-  volume: number;
-  origin: string;
+  shortUnit: Record<LangCode, string>;
+  supportsPrecision: boolean;
+  standardPrecisionLabel?: Record<LangCode, string>;
+  milliPrecisionLabel?: Record<LangCode, string>;
+  milliShortUnit?: Record<LangCode, string>;
+  defaultPrice: number;
+  defaultOptimization: number;
+  defaultVolume: number;
+  priceMaxSlider: number;
+  priceStepStandard: number;
+  priceStepMilli: number;
+  volMinSlider: number;
+  volMaxSlider: number;
+  volStepStandard: number;
+  volStepMilli: number;
+  originRoute: Record<LangCode, string>;
 }
 
-const SOURCING_PRESETS: SourcingPreset[] = [
+const PURCHASE_UNITS: UnitConfig[] = [
   {
-    id: 'grass',
+    id: 'units',
     label: {
-      es: 'Césped Artificial PE/PP',
-      en: 'PE/PP Artificial Grass',
-      de: 'Kunstrasen PE/PP',
-      fr: 'Gazon Synthétique PE/PP',
-      nl: 'Kunstgras PE/PP',
-      pt: 'Grama Sintética PE/PP',
+      es: 'Unidades / Piezas',
+      en: 'Units / Pieces',
+      de: 'Stück / Einheiten',
+      fr: 'Unités / Pièces',
+      nl: 'Stuks / Eenheden',
+      pt: 'Unidades / Peças',
     },
-    unit: 'm²',
-    currentPrice: 11.5,
-    discountPct: 62,
-    volume: 6650,
-    origin: 'China Direct (Ningbo/Qingdao)',
+    shortUnit: { es: 'uds', en: 'pcs', de: 'Stk', fr: 'pcs', nl: 'st', pt: 'un' },
+    supportsPrecision: false,
+    defaultPrice: 14.5,
+    defaultOptimization: 48,
+    defaultVolume: 2500,
+    priceMaxSlider: 150,
+    priceStepStandard: 0.5,
+    priceStepMilli: 0.01,
+    volMinSlider: 100,
+    volMaxSlider: 25000,
+    volStepStandard: 100,
+    volStepMilli: 1,
+    originRoute: {
+      es: 'Directo Fábrica · Unidades',
+      en: 'Direct Factory · Pieces',
+      de: 'Direkt ab Werk · Stück',
+      fr: 'Direct Usine · Pièces',
+      nl: 'Direct Fabriek · Stuks',
+      pt: 'Direto Fábrica · Peças',
+    },
   },
   {
-    id: 'porcelain',
+    id: 'kg',
     label: {
-      es: 'Porcelánico Rectificado',
-      en: 'Rectified Porcelain Tiles',
-      de: 'Rektifiziertes Feinsteinzeug',
-      fr: 'Grès Cérame Rectifié',
-      nl: 'Gerectificeerd Porcellanato',
-      pt: 'Porcelanato Retificado',
+      es: 'Kilogramos',
+      en: 'Kilograms',
+      de: 'Kilogramm',
+      fr: 'Kilogrammes',
+      nl: 'Kilogram',
+      pt: 'Quilogramas',
     },
-    unit: 'm²',
-    currentPrice: 22.0,
-    discountPct: 46,
-    volume: 3200,
-    origin: 'India Direct (Morbi / Rajkot)',
+    shortUnit: { es: 'kg', en: 'kg', de: 'kg', fr: 'kg', nl: 'kg', pt: 'kg' },
+    supportsPrecision: true,
+    standardPrecisionLabel: {
+      es: 'kg (0.00)',
+      en: 'kg (0.00)',
+      de: 'kg (0.00)',
+      fr: 'kg (0.00)',
+      nl: 'kg (0.00)',
+      pt: 'kg (0.00)',
+    },
+    milliPrecisionLabel: {
+      es: '0.000 kg (gramos)',
+      en: '0.000 kg (grams)',
+      de: '0.000 kg (Gramm)',
+      fr: '0.000 kg (grammes)',
+      nl: '0.000 kg (gram)',
+      pt: '0.000 kg (gramas)',
+    },
+    milliShortUnit: { es: 'kg (g)', en: 'kg (g)', de: 'kg (g)', fr: 'kg (g)', nl: 'kg (g)', pt: 'kg (g)' },
+    defaultPrice: 4.8,
+    defaultOptimization: 42,
+    defaultVolume: 6000,
+    priceMaxSlider: 50,
+    priceStepStandard: 0.25,
+    priceStepMilli: 0.005,
+    volMinSlider: 10,
+    volMaxSlider: 30000,
+    volStepStandard: 100,
+    volStepMilli: 0.05,
+    originRoute: {
+      es: 'Granel / Materia Prima (kg / g)',
+      en: 'Bulk / Raw Material (kg / g)',
+      de: 'Rohmaterial (kg / g)',
+      fr: 'Matière Première (kg / g)',
+      nl: 'Grondstof (kg / g)',
+      pt: 'Matéria-Prima (kg / g)',
+    },
   },
   {
-    id: 'pvc',
+    id: 'sqm',
     label: {
-      es: 'Panel Mármol PVC/UV',
-      en: 'PVC/UV Marble Sheets',
-      de: 'PVC/UV Marmorpaneele',
-      fr: 'Panneaux Marbre PVC/UV',
-      nl: 'PVC/UV Marmerpanelen',
-      pt: 'Painéis Mármore PVC/UV',
+      es: 'Metros cuadrados',
+      en: 'Square meters',
+      de: 'Quadratmeter',
+      fr: 'Mètres carrés',
+      nl: 'Vierkante meter',
+      pt: 'Metros quadrados',
     },
-    unit: 'm²',
-    currentPrice: 16.5,
-    discountPct: 58,
-    volume: 4000,
-    origin: 'China Direct (Linyi / Shanghai)',
+    shortUnit: { es: 'm²', en: 'm²', de: 'm²', fr: 'm²', nl: 'm²', pt: 'm²' },
+    supportsPrecision: true,
+    standardPrecisionLabel: {
+      es: 'm² (0.00)',
+      en: 'm² (0.00)',
+      de: 'm² (0.00)',
+      fr: 'm² (0.00)',
+      nl: 'm² (0.00)',
+      pt: 'm² (0.00)',
+    },
+    milliPrecisionLabel: {
+      es: '0.000 m² (milésimas / cm)',
+      en: '0.000 m² (thousandths / cm)',
+      de: '0.000 m² (Tausendstel / cm)',
+      fr: '0.000 m² (millièmes / cm)',
+      nl: '0.000 m² (duizendsten / cm)',
+      pt: '0.000 m² (milésimos / cm)',
+    },
+    milliShortUnit: { es: 'm² (cm)', en: 'm² (cm)', de: 'm² (cm)', fr: 'm² (cm)', nl: 'm² (cm)', pt: 'm² (cm)' },
+    defaultPrice: 12.5,
+    defaultOptimization: 55,
+    defaultVolume: 4500,
+    priceMaxSlider: 80,
+    priceStepStandard: 0.5,
+    priceStepMilli: 0.005,
+    volMinSlider: 10,
+    volMaxSlider: 20000,
+    volStepStandard: 100,
+    volStepMilli: 0.05,
+    originRoute: {
+      es: 'Superficies / Láminas (m² / cm)',
+      en: 'Surfaces / Sheets (m² / cm)',
+      de: 'Flächen / Platten (m² / cm)',
+      fr: 'Surfaces / Panneaux (m² / cm)',
+      nl: 'Oppervlakken / Platen (m² / cm)',
+      pt: 'Superfícies / Chapas (m² / cm)',
+    },
   },
   {
-    id: 'oem',
+    id: 'liters',
     label: {
-      es: 'Mecanizado OEM AL6061',
-      en: 'CNC OEM Part AL6061',
-      de: 'CNC-Frästeil AL6061',
-      fr: 'Usinage OEM AL6061',
-      nl: 'CNC OEM Onderdeel AL6061',
-      pt: 'Usinagem OEM AL6061',
+      es: 'Litros',
+      en: 'Liters',
+      de: 'Liter',
+      fr: 'Litres',
+      nl: 'Liters',
+      pt: 'Litros',
     },
-    unit: 'ud',
-    currentPrice: 31.2,
-    discountPct: 59,
-    volume: 2500,
-    origin: 'China Direct + PSI/CLI',
+    shortUnit: { es: 'L', en: 'L', de: 'L', fr: 'L', nl: 'L', pt: 'L' },
+    supportsPrecision: true,
+    standardPrecisionLabel: {
+      es: 'L (0.00)',
+      en: 'L (0.00)',
+      de: 'L (0.00)',
+      fr: 'L (0.00)',
+      nl: 'L (0.00)',
+      pt: 'L (0.00)',
+    },
+    milliPrecisionLabel: {
+      es: '0.000 L (milésimas / ml)',
+      en: '0.000 L (thousandths / ml)',
+      de: '0.000 L (Tausendstel / ml)',
+      fr: '0.000 L (millièmes / ml)',
+      nl: '0.000 L (duizendsten / ml)',
+      pt: '0.000 L (milésimos / ml)',
+    },
+    milliShortUnit: { es: 'L (ml)', en: 'L (ml)', de: 'L (ml)', fr: 'L (ml)', nl: 'L (ml)', pt: 'L (ml)' },
+    defaultPrice: 3.6,
+    defaultOptimization: 40,
+    defaultVolume: 8000,
+    priceMaxSlider: 45,
+    priceStepStandard: 0.2,
+    priceStepMilli: 0.005,
+    volMinSlider: 10,
+    volMaxSlider: 30000,
+    volStepStandard: 100,
+    volStepMilli: 0.05,
+    originRoute: {
+      es: 'Líquidos / Químicos (L / ml)',
+      en: 'Liquids / Chemicals (L / ml)',
+      de: 'Flüssigkeiten (L / ml)',
+      fr: 'Liquides / Fluides (L / ml)',
+      nl: 'Vloeistoffen (L / ml)',
+      pt: 'Líquidos / Fluidos (L / ml)',
+    },
+  },
+  {
+    id: 'pallet',
+    label: {
+      es: 'Pallet',
+      en: 'Pallet',
+      de: 'Palette',
+      fr: 'Palette',
+      nl: 'Pallet',
+      pt: 'Palete',
+    },
+    shortUnit: { es: 'pallets', en: 'pallets', de: 'Pal.', fr: 'pal.', nl: 'pallets', pt: 'paletes' },
+    supportsPrecision: false,
+    defaultPrice: 460,
+    defaultOptimization: 45,
+    defaultVolume: 80,
+    priceMaxSlider: 2500,
+    priceStepStandard: 10,
+    priceStepMilli: 1,
+    volMinSlider: 1,
+    volMaxSlider: 500,
+    volStepStandard: 2,
+    volStepMilli: 1,
+    originRoute: {
+      es: 'Logística Paletizada (LCL / FTL)',
+      en: 'Palletized Logistics (LCL / FTL)',
+      de: 'Paletten-Logistik (LCL / FTL)',
+      fr: 'Logistique Palettisée (LCL / FTL)',
+      nl: 'Palletlogistiek (LCL / FTL)',
+      pt: 'Logística Paletizada (LCL / FTL)',
+    },
+  },
+  {
+    id: 'containers',
+    label: {
+      es: 'Contenedores',
+      en: 'Containers',
+      de: 'Container',
+      fr: 'Conteneurs',
+      nl: 'Containers',
+      pt: 'Contêineres',
+    },
+    shortUnit: { es: 'FCL', en: 'FCL', de: 'FCL', fr: 'FCL', nl: 'FCL', pt: 'FCL' },
+    supportsPrecision: false,
+    defaultPrice: 18500,
+    defaultOptimization: 52,
+    defaultVolume: 12,
+    priceMaxSlider: 60000,
+    priceStepStandard: 250,
+    priceStepMilli: 50,
+    volMinSlider: 1,
+    volMaxSlider: 60,
+    volStepStandard: 1,
+    volStepMilli: 1,
+    originRoute: {
+      es: 'Carga Completa 40ft HC (FCL)',
+      en: 'Full Container Load 40ft HC (FCL)',
+      de: 'Komplettladung 40ft HC (FCL)',
+      fr: 'Conteneur Complet 40ft HC (FCL)',
+      nl: 'Volle Container 40ft HC (FCL)',
+      pt: 'Contêiner Completo 40ft HC (FCL)',
+    },
   },
 ];
 
@@ -105,244 +295,522 @@ const SOURCING_COPY: Record<
   LangCode,
   {
     title: string;
+    productFieldLabel: string;
+    productPlaceholder: string;
+    unitSelectorLabel: string;
+    precisionLabel: string;
     currentPriceLabel: string;
-    discountLabel: string;
+    optimizationLabel: string;
     volumeLabel: string;
     optimizedUnit: string;
+    optimizedSub: string;
     unitSaving: string;
+    vsActualSub: string;
     totalSaving: string;
+    totalSavingSub: string;
     termsGate: string;
+    termsSub: string;
     barCurrent: string;
     barOptimized: string;
     markupNote: string;
+    decreaseAria: string;
+    increaseAria: string;
   }
 > = {
   es: {
-    title: 'Comparador Interactivo: Precio Actual vs. Directo Fábrica',
-    currentPriceLabel: 'Precio actual distribuidor (€)',
-    discountLabel: 'Desintermediación BOM (%)',
-    volumeLabel: 'Volumen lote / anual',
+    title: 'Simulador de Optimización de Compras: Actual vs. Directo Fábrica',
+    productFieldLabel: 'Producto o Material',
+    productPlaceholder: 'Ej: Tornillería M8, Polietileno, Cartón...',
+    unitSelectorLabel: 'Unidad de compra',
+    precisionLabel: 'Escala decimal:',
+    currentPriceLabel: 'Precio actual (€)',
+    optimizationLabel: 'Optimización (%)',
+    volumeLabel: 'Volumen anual',
     optimizedUnit: 'Precio Optimizado',
+    optimizedSub: 'directo fábrica',
     unitSaving: 'Ahorro Unitario',
-    totalSaving: 'Ahorro Lote / Anual',
+    vsActualSub: 'vs precio actual',
+    totalSaving: 'Ahorro Anual Est.',
+    totalSavingSub: 'Margen neto recuperado',
     termsGate: 'Pago Blindado 30/70 B/L',
-    barCurrent: 'Intermediario / Distribuidor UE',
-    barOptimized: 'Fábrica Directa (Neto + Flete + PSI + TARIC)',
-    markupNote: 'Incluye validación documental, PSI/CLI en origen y estructura contractual 30/70 contra B/L.',
+    termsSub: '30% anticipo · 70% B/L',
+    barCurrent: 'Coste Actual (Intermediario / Proveedor actual)',
+    barOptimized: 'Fábrica Directa Optimizada (Neto + Flete + PSI + TARIC)',
+    markupNote: 'Puedes seleccionar la unidad de compra, activar precisión decimal y escribir o ajustar cualquier valor con las flechas.',
+    decreaseAria: 'Disminuir valor',
+    increaseAria: 'Aumentar valor',
   },
   en: {
-    title: 'Interactive Comparator: Current Price vs. Direct Factory',
-    currentPriceLabel: 'Current distributor price (€)',
-    discountLabel: 'BOM Disintermediation (%)',
-    volumeLabel: 'Batch / annual volume',
+    title: 'Purchase Optimization Simulator: Current vs. Direct Factory',
+    productFieldLabel: 'Product or Material',
+    productPlaceholder: 'E.g.: M8 Fasteners, Polyethylene, Packaging, Steel...',
+    unitSelectorLabel: 'Purchase unit',
+    precisionLabel: 'Decimal scale:',
+    currentPriceLabel: 'Current price (€)',
+    optimizationLabel: 'Cost optimization (%)',
+    volumeLabel: 'Annual volume',
     optimizedUnit: 'Optimized Price',
+    optimizedSub: 'direct factory',
     unitSaving: 'Unit Savings',
-    totalSaving: 'Batch / Annual Savings',
+    vsActualSub: 'vs current price',
+    totalSaving: 'Est. Annual Savings',
+    totalSavingSub: 'Recovered net margin',
     termsGate: 'Protected 30/70 B/L Gate',
-    barCurrent: 'EU Distributor / Broker Price',
-    barOptimized: 'Direct Factory Landed (FOB + Freight + PSI + TARIC)',
-    markupNote: 'Includes factory verification, origin PSI/CLI audit, and 30/70 B/L milestone protection.',
+    termsSub: '30% deposit · 70% B/L',
+    barCurrent: 'Current Cost (Current Supplier / Intermediary)',
+    barOptimized: 'Optimized Direct Factory (Net + Freight + PSI + TARIC)',
+    markupNote: 'Select your purchase unit, toggle decimal precision if needed, and type or adjust any value with the arrows.',
+    decreaseAria: 'Decrease value',
+    increaseAria: 'Increase value',
   },
   de: {
-    title: 'Interaktiver Preisvergleich: Aktuell vs. Direkt ab Werk',
-    currentPriceLabel: 'Aktueller Händlerpreis (€)',
-    discountLabel: 'BOM-Disintermediation (%)',
-    volumeLabel: 'Losgröße / Jahresmenge',
+    title: 'Einkaufs-Optimierungsrechner: Aktuell vs. Direkt ab Werk',
+    productFieldLabel: 'Produkt oder Material',
+    productPlaceholder: 'Z. B.: M8-Schrauben, Polyethylen, Verpackung, Blech...',
+    unitSelectorLabel: 'Einkaufseinheit',
+    precisionLabel: 'Dezimalstufe:',
+    currentPriceLabel: 'Aktueller Preis (€)',
+    optimizationLabel: 'Kostenoptimierung (%)',
+    volumeLabel: 'Jahresmenge',
     optimizedUnit: 'Optimierter Preis',
+    optimizedSub: 'direkt ab Werk',
     unitSaving: 'Stückersparnis',
-    totalSaving: 'Gesamtersparnis',
+    vsActualSub: 'ggü. Ist-Preis',
+    totalSaving: 'Jährliche Ersparnis',
+    totalSavingSub: 'Gesicherte Nettomarge',
     termsGate: '30/70 B/L Schutz',
-    barCurrent: 'Traditioneller Händler / Importeur',
-    barOptimized: 'Direktbeschaffung ab Werk (FOB + Fracht + PSI + TARIC)',
-    markupNote: 'Inklusive Werksprüfung, PSI/CLI vor Ort und 30/70-Konnossement-Sicherung.',
+    termsSub: '30% Anzahlung · 70% B/L',
+    barCurrent: 'Aktuelle Kosten (Händler / Bisheriger Lieferant)',
+    barOptimized: 'Optimiert Direkt ab Werk (Netto + Fracht + PSI + TARIC)',
+    markupNote: 'Einheit wählen, bei Bedarf Dezimalgenauigkeit aktivieren und Werte direkt eingeben oder per Pfeil anpassen.',
+    decreaseAria: 'Wert verringern',
+    increaseAria: 'Wert erhöhen',
   },
   fr: {
-    title: 'Comparateur Interactif : Prix Actuel vs. Direct Usine',
-    currentPriceLabel: 'Prix distributeur actuel (€)',
-    discountLabel: 'Désintermédiation BOM (%)',
-    volumeLabel: 'Volume lot / annuel',
+    title: 'Simulateur d’Optimisation Achats : Actuel vs. Direct Usine',
+    productFieldLabel: 'Produit ou Matériau',
+    productPlaceholder: 'Ex : Visserie M8, Polyéthylène, Carton, Profilés...',
+    unitSelectorLabel: 'Unité d’achat',
+    precisionLabel: 'Précision :',
+    currentPriceLabel: 'Prix actuel (€)',
+    optimizationLabel: 'Optimisation (%)',
+    volumeLabel: 'Volume annuel',
     optimizedUnit: 'Prix Optimisé',
+    optimizedSub: 'direct usine',
     unitSaving: 'Gain Unitaire',
-    totalSaving: 'Économie Totale',
+    vsActualSub: 'vs prix actuel',
+    totalSaving: 'Économie Annuelle',
+    totalSavingSub: 'Marge nette récupérée',
     termsGate: 'Contrat Sécurisé 30/70 B/L',
-    barCurrent: 'Distributeur / Courtier UE',
-    barOptimized: 'Direct Usine (FOB + Fret + PSI + TARIC)',
-    markupNote: 'Inclut audit usine, inspection PSI/CLI à la source et jalon sécurisé 30/70 B/L.',
+    termsSub: '30% acompte · 70% B/L',
+    barCurrent: 'Coût Actuel (Fournisseur / Distributeur actuel)',
+    barOptimized: 'Direct Usine Optimisé (Net + Fret + PSI + TARIC)',
+    markupNote: 'Choisissez votre unité d’achat, ajustez la précision décimale si nécessaire et saisissez ou modifiez via les flèches.',
+    decreaseAria: 'Diminuer la valeur',
+    increaseAria: 'Augmenter la valeur',
   },
   nl: {
-    title: 'Interactieve Vergelijker: Huidige Prijs vs. Direct Fabriek',
-    currentPriceLabel: 'Huidige leveranciersprijs (€)',
-    discountLabel: 'BOM-Desintermediatie (%)',
-    volumeLabel: 'Batch- / jaarvolume',
+    title: 'Inkoopoptimalisatie Simulator: Huidige Prijs vs. Direct Fabriek',
+    productFieldLabel: 'Product of Materiaal',
+    productPlaceholder: 'Bijv.: M8-bevestiging, Polyethyleen, Verpakking, Staal...',
+    unitSelectorLabel: 'Inkoopeenheid',
+    precisionLabel: 'Decimale schaal:',
+    currentPriceLabel: 'Huidige prijs (€)',
+    optimizationLabel: 'Optimalisatie (%)',
+    volumeLabel: 'Jaarvolume',
     optimizedUnit: 'Geoptimaliseerde Prijs',
+    optimizedSub: 'direct fabriek',
     unitSaving: 'Besparing per eenheid',
-    totalSaving: 'Totale Besparing',
+    vsActualSub: 't.o.v. huidige prijs',
+    totalSaving: 'Jaarbesparing (Est.)',
+    totalSavingSub: 'Herwonnen nettomarge',
     termsGate: 'Beschermde 30/70 B/L',
-    barCurrent: 'Traditionele Europese Tussenhandel',
-    barOptimized: 'Direct Fabriek (FOB + Zeevracht + PSI + TARIC)',
-    markupNote: 'Inclusief fabrieksverificatie, PSI/CLI-inspectie ter plaatse en 30/70 B/L-structuur.',
+    termsSub: '30% aanbetaling · 70% B/L',
+    barCurrent: 'Huidige Kosten (Tussenhandel / Huidige leverancier)',
+    barOptimized: 'Geoptimaliseerd Direct Fabriek (Netto + Vracht + PSI + TARIC)',
+    markupNote: 'Kies de inkoopeenheid, schakel zo nodig decimaalprecisie in en typ een waarde of gebruik de pijltjes.',
+    decreaseAria: 'Waarde verlagen',
+    increaseAria: 'Waarde verhogen',
   },
   pt: {
-    title: 'Comparador Interativo: Preço Atual vs. Direto de Fábrica',
-    currentPriceLabel: 'Preço atual distribuidor (€)',
-    discountLabel: 'Desintermediação BOM (%)',
-    volumeLabel: 'Volume lote / anual',
+    title: 'Simulador de Otimização de Compras: Atual vs. Direto de Fábrica',
+    productFieldLabel: 'Produto ou Material',
+    productPlaceholder: 'Ex.: Parafusos M8, Polietileno, Embalagem, Aço...',
+    unitSelectorLabel: 'Unidade de compra',
+    precisionLabel: 'Escala decimal:',
+    currentPriceLabel: 'Preço atual (€)',
+    optimizationLabel: 'Otimização (%)',
+    volumeLabel: 'Volume anual',
     optimizedUnit: 'Preço Otimizado',
+    optimizedSub: 'direto de fábrica',
     unitSaving: 'Economia Unitária',
-    totalSaving: 'Economia Total',
+    vsActualSub: 'vs preço atual',
+    totalSaving: 'Economia Anual Est.',
+    totalSavingSub: 'Margem líquida recuperada',
     termsGate: 'Pagamento Protegido 30/70 B/L',
-    barCurrent: 'Distribuidor / Intermediário UE',
-    barOptimized: 'Direto de Fábrica (FOB + Frete + PSI + TARIC)',
-    markupNote: 'Inclui auditoria de fábrica, inspeção PSI/CLI na origem e proteção contratual 30/70 B/L.',
+    termsSub: '30% sinal · 70% B/L',
+    barCurrent: 'Custo Atual (Distribuidor / Fornecedor atual)',
+    barOptimized: 'Direto de Fábrica Otimizado (Líquido + Frete + PSI + TARIC)',
+    markupNote: 'Selecione a unidade de compra, ajuste a precisão decimal se necessário e digite ou mova com as setas.',
+    decreaseAria: 'Diminuir valor',
+    increaseAria: 'Aumentar valor',
   },
 };
+
+function roundPrecision(val: number, decimals: number): number {
+  const factor = Math.pow(10, decimals);
+  return Math.round(val * factor) / factor;
+}
+
+interface MetricStepperProps {
+  label: string;
+  unitBadge: string;
+  value: number;
+  decimals: number;
+  min: number;
+  sliderMax: number;
+  step: number;
+  accentClass: string;
+  textColorClass: string;
+  decreaseAria: string;
+  increaseAria: string;
+  onChange: (next: number) => void;
+}
+
+function MetricStepperCard({
+  label,
+  unitBadge,
+  value,
+  decimals,
+  min,
+  sliderMax,
+  step,
+  accentClass,
+  textColorClass,
+  decreaseAria,
+  increaseAria,
+  onChange,
+}: MetricStepperProps) {
+  const formatVal = (v: number) => (decimals === 0 ? String(Math.round(v)) : v.toFixed(decimals));
+  const [draft, setDraft] = useState<string>(() => formatVal(value));
+  const isFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isFocusedRef.current) {
+      setDraft(formatVal(value));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, decimals]);
+
+  const applyDelta = (delta: number) => {
+    const next = Math.max(min, roundPrecision(value + delta, Math.max(decimals, 3)));
+    setDraft(formatVal(next));
+    onChange(next);
+  };
+
+  return (
+    <div className="space-y-2 p-3 rounded-xl bg-slate-900/80 border border-white/5 min-w-0">
+      <div className="flex items-center justify-between gap-1.5 text-[11px] text-slate-400">
+        <span className="truncate font-medium">{label}</span>
+        <span className="text-[10px] font-mono text-slate-500 shrink-0">{unitBadge}</span>
+      </div>
+
+      {/* Tactile Stepper Row: Arrow Left + Editable Input + Arrow Right */}
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => applyDelta(-step)}
+          aria-label={`${decreaseAria}: ${label}`}
+          className="h-10 w-10 sm:h-8 sm:w-8 shrink-0 rounded-lg bg-slate-950 border border-white/10 text-slate-300 hover:text-white hover:border-sky-400/50 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        <div className="relative flex-1 min-w-0">
+          <input
+            type="text"
+            inputMode="decimal"
+            aria-label={label}
+            value={draft}
+            onFocus={() => {
+              isFocusedRef.current = true;
+            }}
+            onChange={(e) => {
+              const raw = e.target.value;
+              setDraft(raw);
+              const parsed = parseFloat(raw.replace(',', '.'));
+              if (!Number.isNaN(parsed) && parsed >= min) {
+                onChange(parsed);
+              }
+            }}
+            onBlur={() => {
+              isFocusedRef.current = false;
+              const parsed = parseFloat(draft.replace(',', '.'));
+              if (Number.isNaN(parsed) || parsed < min) {
+                setDraft(formatVal(value));
+              } else {
+                const cleaned = Math.max(min, roundPrecision(parsed, Math.max(decimals, 3)));
+                onChange(cleaned);
+                setDraft(formatVal(cleaned));
+              }
+            }}
+            className={`w-full h-10 sm:h-8 px-2 rounded-lg bg-slate-950 border border-white/10 focus:border-sky-400/70 focus:outline-none text-center font-mono text-sm sm:text-xs font-bold tabular-nums ${textColorClass}`}
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => applyDelta(step)}
+          aria-label={`${increaseAria}: ${label}`}
+          className="h-10 w-10 sm:h-8 sm:w-8 shrink-0 rounded-lg bg-slate-950 border border-white/10 text-slate-300 hover:text-white hover:border-sky-400/50 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Synced Range Slider */}
+      <input
+        type="range"
+        min={min}
+        max={Math.max(sliderMax, value)}
+        step={step}
+        value={value}
+        onChange={(e) => {
+          const next = Number(e.target.value);
+          setDraft(formatVal(next));
+          onChange(next);
+        }}
+        className={`w-full cursor-pointer ${accentClass}`}
+      />
+    </div>
+  );
+}
 
 export function SourcingComparatorWidget({ lang }: { lang?: string }) {
   const lc = resolveLang(lang);
   const copy = SOURCING_COPY[lc];
-  const [presetIdx, setPresetIdx] = useState(0);
-  const [currentPrice, setCurrentPrice] = useState(SOURCING_PRESETS[0].currentPrice);
-  const [discountPct, setDiscountPct] = useState(SOURCING_PRESETS[0].discountPct);
-  const [volume, setVolume] = useState(SOURCING_PRESETS[0].volume);
+  const [materialName, setMaterialName] = useState('');
+  const [unitIdx, setUnitIdx] = useState(0);
+  const [precisionMode, setPrecisionMode] = useState<PrecisionMode>('standard');
+  const [currentPrice, setCurrentPrice] = useState(PURCHASE_UNITS[0].defaultPrice);
+  const [optimizationPct, setOptimizationPct] = useState(PURCHASE_UNITS[0].defaultOptimization);
+  const [volume, setVolume] = useState(PURCHASE_UNITS[0].defaultVolume);
 
-  const activePreset = SOURCING_PRESETS[presetIdx];
+  const activeUnit = PURCHASE_UNITS[unitIdx];
+  const isMilli = activeUnit.supportsPrecision && precisionMode === 'milli';
+  const priceDecimals = isMilli ? 3 : 2;
+  const volDecimals = isMilli ? 3 : 0;
+  const displayUnit =
+    isMilli && activeUnit.milliShortUnit ? activeUnit.milliShortUnit[lc] : activeUnit.shortUnit[lc];
 
-  const selectPreset = (idx: number) => {
-    const p = SOURCING_PRESETS[idx];
-    setPresetIdx(idx);
-    setCurrentPrice(p.currentPrice);
-    setDiscountPct(p.discountPct);
-    setVolume(p.volume);
+  const selectUnit = (idx: number) => {
+    const next = PURCHASE_UNITS[idx];
+    setUnitIdx(idx);
+    setPrecisionMode('standard');
+    setCurrentPrice(next.defaultPrice);
+    setOptimizationPct(next.defaultOptimization);
+    setVolume(next.defaultVolume);
   };
 
-  const optimizedPrice = Math.max(0.5, Number((currentPrice * (1 - discountPct / 100)).toFixed(2)));
-  const unitSavings = Math.max(0, Number((currentPrice - optimizedPrice).toFixed(2)));
+  const priceStep = isMilli ? activeUnit.priceStepMilli : activeUnit.priceStepStandard;
+  const volStep = isMilli ? activeUnit.volStepMilli : activeUnit.volStepStandard;
+
+  const safeOpt = Math.max(0, Math.min(95, optimizationPct));
+  const optimizedPrice = Math.max(0, roundPrecision(currentPrice * (1 - safeOpt / 100), priceDecimals));
+  const unitSavings = Math.max(0, roundPrecision(currentPrice - optimizedPrice, priceDecimals));
   const totalSavings = Math.round(unitSavings * volume);
   const totalOptimized = Math.round(optimizedPrice * volume);
   const deposit30 = Math.round(totalOptimized * 0.3);
-  const ratioPct = Math.max(18, Math.min(92, Math.round((optimizedPrice / currentPrice) * 100)));
+  const ratioPct =
+    currentPrice > 0 ? Math.max(5, Math.min(100, Math.round((optimizedPrice / currentPrice) * 100))) : 100;
 
   return (
     <div className="space-y-4">
-      {/* Category Preset Chips */}
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-          <TrendingDown className="w-3.5 h-3.5 text-emerald-400" />
-          {copy.title}
+          <TrendingDown className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <span>{copy.title}</span>
         </span>
-        <span className="text-[10px] font-mono text-sky-400">{activePreset.origin}</span>
+        <span className="text-[10px] font-mono text-sky-400">{activeUnit.originRoute[lc]}</span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-        {SOURCING_PRESETS.map((p, idx) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => selectPreset(idx)}
-            className={`px-2.5 py-2 rounded-lg text-[11px] font-medium text-left transition-all cursor-pointer border ${
-              presetIdx === idx
-                ? 'bg-sky-500/20 border-sky-400/60 text-white shadow-sm'
-                : 'bg-slate-950/60 border-white/5 text-slate-400 hover:text-slate-200 hover:border-white/15'
-            }`}
-          >
-            <div className="truncate font-semibold">{p.label[lc]}</div>
-            <div className="text-[10px] font-mono text-emerald-400 mt-0.5">-{p.discountPct}% BOM</div>
-          </button>
-        ))}
+      {/* Product or Material Name Input + Purchase Unit Selector (Mobile-First) */}
+      <div className="p-3 sm:p-3.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-3">
+        <label className="block space-y-1.5">
+          <span className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+            <Package className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            {copy.productFieldLabel}
+          </span>
+          <input
+            type="text"
+            value={materialName}
+            onChange={(e) => setMaterialName(e.target.value)}
+            placeholder={copy.productPlaceholder}
+            className="w-full min-h-[42px] sm:min-h-[36px] px-3 rounded-lg bg-slate-900 border border-white/10 focus:border-sky-400/70 focus:outline-none text-sm sm:text-xs text-white placeholder:text-slate-500"
+          />
+        </label>
+
+        <div className="space-y-1.5">
+          <div className="text-[11px] font-semibold text-slate-300">{copy.unitSelectorLabel}:</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            {PURCHASE_UNITS.map((u, idx) => {
+              const isSelected = unitIdx === idx;
+              return (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => selectUnit(idx)}
+                  className={`min-h-[44px] sm:min-h-[38px] px-2.5 py-2 rounded-lg text-xs sm:text-[11px] font-medium text-left transition-all cursor-pointer border flex items-center justify-between gap-1.5 ${
+                    isSelected
+                      ? 'bg-sky-500/20 border-sky-400/60 text-white shadow-sm'
+                      : 'bg-slate-900/70 border-white/5 text-slate-400 hover:text-slate-200 hover:border-white/15'
+                  }`}
+                >
+                  <span className="font-semibold leading-tight">{u.label[lc]}</span>
+                  <span
+                    className={`text-[10px] font-mono shrink-0 ${
+                      isSelected ? 'text-emerald-300' : 'text-slate-500'
+                    }`}
+                  >
+                    {u.shortUnit[lc]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Sub-unit / Decimal Precision Selector (for kg, m², Liters) */}
+        {activeUnit.supportsPrecision && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5">
+            <span className="text-[11px] text-slate-400">{copy.precisionLabel}</span>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPrecisionMode('standard')}
+                className={`px-2.5 py-1.5 sm:py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer border ${
+                  precisionMode === 'standard'
+                    ? 'bg-sky-500/20 border-sky-400/60 text-white font-semibold'
+                    : 'bg-slate-900 border-white/10 text-slate-400 hover:text-white'
+                }`}
+              >
+                {activeUnit.standardPrecisionLabel?.[lc]}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrecisionMode('milli')}
+                className={`px-2.5 py-1.5 sm:py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer border ${
+                  precisionMode === 'milli'
+                    ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 font-semibold'
+                    : 'bg-slate-900 border-white/10 text-slate-400 hover:text-white'
+                }`}
+              >
+                {activeUnit.milliPrecisionLabel?.[lc]}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Interactive Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-white/5">
-        <label className="space-y-1.5 block">
-          <div className="flex justify-between items-baseline gap-2 text-[11px] text-slate-400">
-            <span>{copy.currentPriceLabel}</span>
-            <span className="font-mono font-bold text-white whitespace-nowrap shrink-0">€{currentPrice.toFixed(2)}/{activePreset.unit}</span>
-          </div>
-          <input
-            type="range"
-            min={4}
-            max={60}
-            step={0.5}
-            value={currentPrice}
-            onChange={(e) => setCurrentPrice(Number(e.target.value))}
-            className="w-full accent-sky-400 cursor-pointer"
-          />
-        </label>
+      {/* Interactive Hybrid Controls (Editable Input + Left/Right Arrows + Slider) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-white/5">
+        <MetricStepperCard
+          label={copy.currentPriceLabel}
+          unitBadge={`€ / ${displayUnit}`}
+          value={currentPrice}
+          decimals={priceDecimals}
+          min={isMilli ? 0.001 : 0.01}
+          sliderMax={activeUnit.priceMaxSlider}
+          step={priceStep}
+          accentClass="accent-sky-400"
+          textColorClass="text-white"
+          decreaseAria={copy.decreaseAria}
+          increaseAria={copy.increaseAria}
+          onChange={setCurrentPrice}
+        />
 
-        <label className="space-y-1.5 block">
-          <div className="flex justify-between items-baseline gap-2 text-[11px] text-slate-400">
-            <span>{copy.discountLabel}</span>
-            <span className="font-mono font-bold text-emerald-400 whitespace-nowrap shrink-0">-{discountPct}%</span>
-          </div>
-          <input
-            type="range"
-            min={25}
-            max={75}
-            step={1}
-            value={discountPct}
-            onChange={(e) => setDiscountPct(Number(e.target.value))}
-            className="w-full accent-emerald-400 cursor-pointer"
-          />
-        </label>
+        <MetricStepperCard
+          label={copy.optimizationLabel}
+          unitBadge="%"
+          value={safeOpt}
+          decimals={0}
+          min={0}
+          sliderMax={85}
+          step={1}
+          accentClass="accent-emerald-400"
+          textColorClass="text-emerald-400"
+          decreaseAria={copy.decreaseAria}
+          increaseAria={copy.increaseAria}
+          onChange={(v) => setOptimizationPct(Math.min(95, Math.max(0, Math.round(v))))}
+        />
 
-        <label className="space-y-1.5 block">
-          <div className="flex justify-between items-baseline gap-2 text-[11px] text-slate-400">
-            <span>{copy.volumeLabel}</span>
-            <span className="font-mono font-bold text-sky-300 whitespace-nowrap shrink-0">{volume.toLocaleString()} {activePreset.unit}</span>
-          </div>
-          <input
-            type="range"
-            min={500}
-            max={15000}
-            step={250}
-            value={volume}
-            onChange={(e) => setVolume(Number(e.target.value))}
-            className="w-full accent-blue-400 cursor-pointer"
-          />
-        </label>
+        <MetricStepperCard
+          label={copy.volumeLabel}
+          unitBadge={displayUnit}
+          value={volume}
+          decimals={volDecimals}
+          min={isMilli ? 0.001 : 1}
+          sliderMax={activeUnit.volMaxSlider}
+          step={volStep}
+          accentClass="accent-blue-400"
+          textColorClass="text-sky-300"
+          decreaseAria={copy.decreaseAria}
+          increaseAria={copy.increaseAria}
+          onChange={setVolume}
+        />
       </div>
 
       {/* Live Output KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-white/5">
-          <div className="text-[11px] text-slate-400">{copy.optimizedUnit}</div>
-          <div className="text-lg sm:text-xl font-bold font-mono text-sky-400 mt-0.5">
-            €{optimizedPrice.toFixed(2)}
+        <div className="p-3 rounded-xl bg-slate-950/60 border border-white/5 min-w-0">
+          <div className="text-[11px] text-slate-400 leading-tight">{copy.optimizedUnit}</div>
+          <div className="text-base sm:text-lg font-bold font-mono tabular-nums text-sky-400 mt-0.5 break-all">
+            €{optimizedPrice.toFixed(priceDecimals)}
           </div>
-          <div className="text-[10px] text-slate-500">/{activePreset.unit} landed</div>
+          <div className="text-[10px] text-slate-500 leading-tight">
+            /{displayUnit} · {copy.optimizedSub}
+          </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-white/5">
-          <div className="text-[11px] text-slate-400">{copy.unitSaving}</div>
-          <div className="text-lg sm:text-xl font-bold font-mono text-emerald-400 mt-0.5">
-            €{unitSavings.toFixed(2)}
+        <div className="p-3 rounded-xl bg-slate-950/60 border border-white/5 min-w-0">
+          <div className="text-[11px] text-slate-400 leading-tight">{copy.unitSaving}</div>
+          <div className="text-base sm:text-lg font-bold font-mono tabular-nums text-emerald-400 mt-0.5 break-all">
+            €{unitSavings.toFixed(priceDecimals)}
           </div>
-          <div className="text-[10px] text-emerald-400/80">-{discountPct}% vs actual</div>
+          <div className="text-[10px] text-emerald-400/80 leading-tight">
+            -{safeOpt}% {copy.vsActualSub}
+          </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-emerald-500/20">
-          <div className="text-[11px] text-slate-400">{copy.totalSaving}</div>
-          <div className="text-lg sm:text-xl font-bold font-mono text-white mt-0.5">
+        <div className="p-3 rounded-xl bg-slate-950/60 border border-emerald-500/20 min-w-0">
+          <div className="text-[11px] text-slate-400 leading-tight">{copy.totalSaving}</div>
+          <div className="text-base sm:text-lg font-bold font-mono tabular-nums text-white mt-0.5 break-all">
             €{totalSavings.toLocaleString()}
           </div>
-          <div className="text-[10px] text-emerald-400">Net margin recovery</div>
+          <div className="text-[10px] text-emerald-400 leading-tight">{copy.totalSavingSub}</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-white/5">
-          <div className="text-[11px] text-slate-400">{copy.termsGate}</div>
-          <div className="text-sm sm:text-base font-bold font-mono text-purple-300 mt-1">
+        <div className="p-3 rounded-xl bg-slate-950/60 border border-white/5 min-w-0">
+          <div className="text-[11px] text-slate-400 leading-tight">{copy.termsGate}</div>
+          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-purple-300 mt-1 break-all">
             €{deposit30.toLocaleString()}
           </div>
-          <div className="text-[10px] text-slate-500">30% dep · 70% B/L</div>
+          <div className="text-[10px] text-slate-500 leading-tight">{copy.termsSub}</div>
         </div>
       </div>
 
       {/* Live Comparison Bars */}
       <div className="p-3.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-2.5">
         <div>
-          <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-            <span>{copy.barCurrent}</span>
-            <span className="font-mono text-red-300">€{currentPrice.toFixed(2)}/{activePreset.unit}</span>
+          <div className="flex flex-wrap justify-between gap-1 text-[11px] text-slate-400 mb-1">
+            <span>
+              {materialName.trim() ? `${materialName.trim()} · ` : ''}
+              {copy.barCurrent}
+            </span>
+            <span className="font-mono text-red-300 shrink-0">
+              €{currentPrice.toFixed(priceDecimals)}/{displayUnit}
+            </span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
             <div className="bg-red-400/85 h-full rounded-full transition-all duration-300" style={{ width: '100%' }} />
@@ -350,10 +818,10 @@ export function SourcingComparatorWidget({ lang }: { lang?: string }) {
         </div>
 
         <div>
-          <div className="flex justify-between text-[11px] text-slate-300 mb-1">
+          <div className="flex flex-wrap justify-between gap-1 text-[11px] text-slate-300 mb-1">
             <span className="text-sky-300 font-medium">{copy.barOptimized}</span>
-            <span className="font-mono text-emerald-400 font-semibold">
-              €{optimizedPrice.toFixed(2)}/{activePreset.unit} ({ratioPct}%)
+            <span className="font-mono text-emerald-400 font-semibold shrink-0">
+              €{optimizedPrice.toFixed(priceDecimals)}/{displayUnit} ({ratioPct}%)
             </span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
@@ -707,7 +1175,7 @@ export function OptiAssetTestWidget({ lang }: { lang?: string }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. DIRECCIÓN FRACCIONAL — CALCULADORA DE COSTE DE MÁQUINA / PLANTA PARADA  */
+/* 3. OPTIMIZACIÓN OPERATIVA — CALCULADORA DE COSTE DE MÁQUINA / PLANTA PARADA */
 /* -------------------------------------------------------------------------- */
 interface DowntimeAreaPreset {
   id: string;
@@ -802,7 +1270,7 @@ const DOWNTIME_COPY: Record<
     annualLoss: 'Impacto Anual',
     projectedRecovery: 'Recuperación (-45% DMAIC)',
     barCurrent: 'Coste anual actual de inactividad sin contención',
-    barRecovered: 'Capital anual recuperado con Dirección Fraccional + DMAIC/8D',
+    barRecovered: 'Capital anual recuperado con Optimización Operativa + DMAIC/8D',
     footnote: 'Cálculo: (Operarios × €28/h mano de obra ociosa + margen perdido por hora) × horas mensuales × 12.',
   },
   en: {
@@ -815,7 +1283,7 @@ const DOWNTIME_COPY: Record<
     annualLoss: 'Annualized Loss',
     projectedRecovery: 'Recovery (-45% DMAIC)',
     barCurrent: 'Current annual unplanned downtime cost',
-    barRecovered: 'Annual capital recovered via Fractional Ops + DMAIC/8D',
+    barRecovered: 'Annual capital recovered via Operational Optimization + DMAIC/8D',
     footnote: 'Formula: (Idle operators × €28/h + lost hourly margin) × monthly stop hours × 12.',
   },
   de: {
@@ -828,7 +1296,7 @@ const DOWNTIME_COPY: Record<
     annualLoss: 'Jahresverlust',
     projectedRecovery: 'Einsparung (-45% DMAIC)',
     barCurrent: 'Aktuelle jährliche Stillstandskosten ohne 8D/DMAIC',
-    barRecovered: 'Jährlich zurückgewonnene Marge (Fractional Ops + DMAIC)',
+    barRecovered: 'Jährlich zurückgewonnene Marge (Operative Optimierung + DMAIC)',
     footnote: 'Berechnung: (Mitarbeiter × €28/h + entgangene Maschinenmarge/h) × Stunden/Monat × 12.',
   },
   fr: {
@@ -841,7 +1309,7 @@ const DOWNTIME_COPY: Record<
     annualLoss: 'Impact Annuel',
     projectedRecovery: 'Gain Projeté (-45%)',
     barCurrent: 'Coût annuel actuel des arrêts non planifiés',
-    barRecovered: 'Marge annuelle récupérée (Direction Fractionnée + DMAIC/8D)',
+    barRecovered: 'Marge annuelle récupérée (Optimisation Opérationnelle + DMAIC/8D)',
     footnote: 'Formule : (Opérateurs × €28/h + perte horaire machine) × heures mensuelles × 12.',
   },
   nl: {
@@ -854,7 +1322,7 @@ const DOWNTIME_COPY: Record<
     annualLoss: 'Jaarlijkse Impact',
     projectedRecovery: 'Herstel (-45% DMAIC)',
     barCurrent: 'Huidige jaarlijkse kosten door ongeplande stilstand',
-    barRecovered: 'Jaarlijks herwonnen marge (Fractional Ops + DMAIC/8D)',
+    barRecovered: 'Jaarlijks herwonnen marge (Operationele Optimalisatie + DMAIC/8D)',
     footnote: 'Formule: (Operators × €28/u + gemisteuurmarge) × maandelijkse uren × 12.',
   },
   pt: {
@@ -867,7 +1335,7 @@ const DOWNTIME_COPY: Record<
     annualLoss: 'Impacto Anual',
     projectedRecovery: 'Recuperação (-45%)',
     barCurrent: 'Custo anual atual de inatividade sem contenção',
-    barRecovered: 'Margem anual recuperada (Direção Fracional + DMAIC/8D)',
+    barRecovered: 'Margem anual recuperada (Otimização Operacional + DMAIC/8D)',
     footnote: 'Fórmula: (Operadores × €28/h + margem horária perdida) × horas mensais × 12.',
   },
 };
