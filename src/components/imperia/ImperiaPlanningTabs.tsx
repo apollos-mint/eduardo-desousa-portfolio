@@ -24,10 +24,10 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
   const currentPillar = t.pillars[activeTab] ?? t.pillars[0];
 
   return (
-    <section className="relative w-full py-20 bg-transparent text-white overflow-x-clip">
+    <section className="relative w-full max-w-full py-20 bg-transparent text-white overflow-hidden">
       {/* Background Accent Gradients */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-56 h-56 sm:w-96 sm:h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-56 h-56 sm:w-96 sm:h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
         

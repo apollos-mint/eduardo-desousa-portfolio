@@ -60,7 +60,7 @@
   html {
     max-width: 100%;
     width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
     overscroll-behavior-x: none;
     touch-action: pan-y;
     position: relative;
@@ -72,7 +72,7 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     max-width: 100%;
     width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
     overscroll-behavior-x: none;
     touch-action: pan-y;
     position: relative;

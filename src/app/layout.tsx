@@ -140,7 +140,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+      className={`scroll-smooth overflow-x-hidden max-w-full ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
       style={{ backgroundColor: '#020617', colorScheme: 'dark' }}
     >
@@ -211,7 +211,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="text-white bg-slate-950 antialiased min-h-screen selection:bg-sky-500/30 selection:text-white font-sans"
+        className="text-white bg-slate-950 antialiased min-h-screen overflow-x-hidden max-w-full selection:bg-sky-500/30 selection:text-white font-sans"
       >
         {children}
         <Analytics />

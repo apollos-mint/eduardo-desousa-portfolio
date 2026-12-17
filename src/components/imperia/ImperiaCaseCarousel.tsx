@@ -23,8 +23,8 @@ export default function ImperiaCaseCarousel({ lang = 'es' }: { lang?: string }) 
   const t = getImperiaCopy(lang).cases;
 
   return (
-    <section className="relative w-full py-20 bg-transparent text-white overflow-x-clip">
-      <div className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[480px] h-[320px] bg-emerald-500/[0.05] rounded-full blur-[120px]" aria-hidden="true" />
+    <section className="relative w-full max-w-full py-20 bg-transparent text-white overflow-hidden">
+      <div className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[240px] h-[200px] sm:w-[480px] sm:h-[320px] bg-emerald-500/[0.05] rounded-full blur-[120px]" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
         
         {/* Header */}

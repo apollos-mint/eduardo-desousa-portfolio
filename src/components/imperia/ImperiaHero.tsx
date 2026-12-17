@@ -98,7 +98,7 @@ export default function ImperiaHero({ lang = 'es' }: ImperiaHeroProps) {
   }, [activeSlot, activeClip]);
 
   return (
-    <section className="relative min-h-[96vh] w-full max-w-full flex flex-col justify-center items-center overflow-x-clip overflow-y-hidden pt-28 pb-28 px-4 sm:px-6 lg:px-8 bg-[#030407]">
+    <section className="relative min-h-[96vh] w-full max-w-full flex flex-col justify-center items-center overflow-hidden pt-28 pb-28 px-4 sm:px-6 lg:px-8 bg-[#030407]">
       {/* 2-Slot Double-Buffered HD Stock Video Engine with Seamless Bottom Alpha Mask */}
       <div
         className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[#030407] [mask-image:linear-gradient(to_bottom,#000_0%,#000_46%,rgba(0,0,0,0.82)_62%,rgba(0,0,0,0.48)_76%,rgba(0,0,0,0.16)_88%,rgba(0,0,0,0.03)_95%,transparent_100%)]"

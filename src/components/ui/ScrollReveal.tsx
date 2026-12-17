@@ -26,8 +26,8 @@ const HIDDEN_TRANSFORM: Record<RevealVariant, string> = {
   'fade-up': 'opacity-0 translate-y-6',
   'blur-up': 'opacity-0 translate-y-5 scale-[0.985] blur-[5px]',
   'scale-up': 'opacity-0 translate-y-5 scale-[0.96]',
-  'slide-left': 'opacity-0 -translate-x-7',
-  'slide-right': 'opacity-0 translate-x-7',
+  'slide-left': 'opacity-0 translate-y-4 sm:translate-y-0 sm:-translate-x-4',
+  'slide-right': 'opacity-0 translate-y-4 sm:translate-y-0 sm:translate-x-4',
   fade: 'opacity-0',
 };
 

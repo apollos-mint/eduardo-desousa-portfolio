@@ -18,7 +18,10 @@ function BrandTickerTrack({
   const looped = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden pointer-events-none select-none touch-pan-y [mask-image:_linear-gradient(to_right,transparent_0,_black_44px,_black_calc(100%-44px),transparent_100%)]">
+    <div
+      style={{ contain: 'layout paint' }}
+      className="relative w-full max-w-full overflow-hidden pointer-events-none select-none touch-pan-y [mask-image:_linear-gradient(to_right,transparent_0,_black_44px,_black_calc(100%-44px),transparent_100%)]"
+    >
       <div
         className={`flex items-center gap-12 sm:gap-16 lg:gap-20 py-2.5 ${
           direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right'
@@ -43,7 +46,7 @@ export default function ImperiaTrustStrip({ lang = 'es' }: { lang?: string }) {
   const t = getImperiaCopy(lang).trust;
 
   return (
-    <section className="relative z-10 w-full -mt-12 pt-10 pb-16 bg-transparent overflow-x-clip">
+    <section className="relative z-10 w-full max-w-full -mt-12 pt-10 pb-16 bg-transparent overflow-hidden">
       <div className="relative z-10 w-full max-w-[1780px] mx-auto px-3 sm:px-6 space-y-8">
         {/* Verified Track Record Header — Flush-Left, Editorial Typography */}
         <ScrollReveal variant="fade-up" delay={40} duration={700}>
