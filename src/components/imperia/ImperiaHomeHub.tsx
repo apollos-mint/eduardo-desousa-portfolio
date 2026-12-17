@@ -15,12 +15,12 @@ interface ImperiaHomeHubProps {
 
 export default function ImperiaHomeHub({ initialLanguage = 'es' }: ImperiaHomeHubProps) {
   return (
-    <div className="min-h-screen bg-[#030407] text-white flex flex-col font-sans selection:bg-sky-500/30 selection:text-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#030407] text-white flex flex-col font-sans selection:bg-sky-500/30 selection:text-white">
       {/* 1. Header with Mega-Dropdowns */}
       <ImperiaHeader currentLang={initialLanguage} />
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col w-full max-w-full overflow-x-clip">
         {/* 2. Hero with Background Video & AI Triage Prompt */}
         <ImperiaHero lang={initialLanguage} />
 

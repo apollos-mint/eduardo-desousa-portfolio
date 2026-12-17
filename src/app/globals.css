@@ -59,7 +59,10 @@
 
   html {
     max-width: 100%;
-    overflow-x: hidden;
+    width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
     position: relative;
   }
 
@@ -68,9 +71,11 @@
     color: var(--text-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     max-width: 100%;
-    overflow-x: hidden;
-    position: relative;
     width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+    position: relative;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 

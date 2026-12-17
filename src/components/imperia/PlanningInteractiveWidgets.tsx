@@ -697,7 +697,7 @@ export function OptiAssetTestWidget({ lang }: { lang?: string }) {
 
         <div className="pt-1.5 border-t border-white/5">
           <div className="text-[10px] font-mono text-slate-500 mb-1">{copy.sqlConsole}</div>
-          <div className="p-2 rounded bg-black/70 border border-white/5 font-mono text-[10px] text-emerald-400 overflow-x-auto whitespace-nowrap">
+          <div className="p-2 rounded bg-black/70 border border-white/5 font-mono text-[10px] text-emerald-400 break-all whitespace-pre-wrap sm:break-normal sm:overflow-x-auto sm:whitespace-nowrap">
             &gt; {sqlLine}
           </div>
         </div>

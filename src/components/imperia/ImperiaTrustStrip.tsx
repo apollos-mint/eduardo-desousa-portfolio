@@ -18,7 +18,7 @@ function BrandTickerTrack({
   const looped = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_44px,_black_calc(100%-44px),transparent_100%)]">
+    <div className="relative w-full overflow-hidden pointer-events-none select-none touch-pan-y [mask-image:_linear-gradient(to_right,transparent_0,_black_44px,_black_calc(100%-44px),transparent_100%)]">
       <div
         className={`flex items-center gap-12 sm:gap-16 lg:gap-20 py-2.5 ${
           direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right'

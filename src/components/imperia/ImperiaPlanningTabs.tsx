@@ -51,9 +51,9 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
           </ScrollReveal>
         </div>
 
-        {/* Tab Switcher Bar */}
-        <ScrollReveal variant="scale-up" delay={210} duration={680} className="flex justify-center">
-          <div className="inline-flex p-1.5 rounded-full bg-slate-900/90 border border-white/10 backdrop-blur-xl shadow-xl max-w-full overflow-x-auto">
+        {/* Tab Switcher Bar — Vertical pill stack on mobile (zero horizontal overflow), horizontal pill bar on sm+ */}
+        <ScrollReveal variant="scale-up" delay={210} duration={680} className="flex justify-center w-full">
+          <div className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto p-1.5 rounded-2xl sm:rounded-full bg-slate-900/90 border border-white/10 backdrop-blur-xl shadow-xl max-w-full gap-1 sm:gap-0">
             {t.pillars.map((pillar, idx) => (
               <button
                 key={pillar.id}
@@ -62,14 +62,14 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
                   setActiveTab(idx);
                   setActiveAccordion(0);
                 }}
-                className={`relative px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 shrink-0 cursor-pointer flex items-center gap-2 ${
+                className={`relative w-full sm:w-auto px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer flex items-center justify-between sm:justify-center gap-2 text-left sm:whitespace-nowrap ${
                   activeTab === idx
                     ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/25 font-semibold'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <span>{pillar.name}</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${
                   activeTab === idx ? 'bg-black/30 text-white' : 'bg-slate-800 text-slate-400'
                 }`}>
                   {pillar.badge}
