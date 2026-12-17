@@ -9,6 +9,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 type IndustryKey = 'all' | 'semiconductor' | 'automotive' | 'distribution' | 'manufacturing';
 
@@ -29,30 +30,38 @@ export default function ImperiaIndustriesClient({ lang = 'es' }: { lang?: string
   return (
     <div className="space-y-10">
       {/* Vertical Selector Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
-        {t.tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => setSelected(tab.key)}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-              selected === tab.key
-                ? 'bg-white text-slate-950 font-semibold shadow-md'
-                : 'bg-slate-900/70 text-slate-300 hover:bg-slate-800 border border-white/10'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <ScrollReveal variant="fade-up" delay={140} duration={600} immediate>
+        <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
+          {t.tabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setSelected(tab.key)}
+              className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                selected === tab.key
+                  ? 'bg-white text-slate-950 font-semibold shadow-md'
+                  : 'bg-slate-900/70 text-slate-300 hover:bg-slate-800 border border-white/10'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </ScrollReveal>
 
       {/* Industry Cards Grid */}
       <div className="space-y-8">
-        {visibleIndustries.map((ind) => {
+        {visibleIndustries.map((ind, idx) => {
           const imageSrc = INDUSTRY_IMAGES[ind.key] || ind.image;
           return (
+            <ScrollReveal
+              key={`${selected}-${ind.id}`}
+              variant="scale-up"
+              delay={selected !== 'all' ? 40 : Math.min(idx * 80, 240)}
+              duration={680}
+              immediate={selected !== 'all' || idx === 0}
+            >
             <article
-              key={ind.id}
               className="rounded-3xl bg-slate-900/60 border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xl hover:border-sky-500/30 transition-all"
             >
               {/* Visual Left Panel */}
@@ -145,6 +154,7 @@ export default function ImperiaIndustriesClient({ lang = 'es' }: { lang?: string
                 </div>
               </div>
             </article>
+            </ScrollReveal>
           );
         })}
       </div>

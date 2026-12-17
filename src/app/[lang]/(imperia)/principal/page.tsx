@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ImperiaHeader from '@/components/imperia/ImperiaHeader';
 import ImperiaFooter from '@/components/imperia/ImperiaFooter';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import {
   UserCheck,
@@ -23,23 +24,25 @@ export default async function PrincipalProfilePage({
   const t = sub.principal;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans overflow-x-hidden max-w-full">
       <ImperiaHeader currentLang={lang} />
 
-      <main className="flex-1 pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-16 w-full">
+      <main className="flex-1 pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-12 w-full">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-          <Link href={`/${lang}`} className="hover:text-white flex items-center gap-1">
-            <ArrowLeft className="w-3.5 h-3.5" /> {sub.homeLabel}
-          </Link>
-          <span>/</span>
-          <span className="text-sky-400">{t.breadcrumb}</span>
-        </div>
+        <ScrollReveal variant="fade" delay={0} duration={500} immediate>
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <Link href={`/${lang}`} className="hover:text-white flex items-center gap-1">
+              <ArrowLeft className="w-3.5 h-3.5" /> {sub.homeLabel}
+            </Link>
+            <span>/</span>
+            <span className="text-sky-400">{t.breadcrumb}</span>
+          </div>
+        </ScrollReveal>
 
         {/* Profile Header Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Photo Column */}
-          <div className="md:col-span-4 flex justify-center">
+          <ScrollReveal variant="scale-up" delay={50} duration={720} immediate className="md:col-span-4 flex justify-center">
             <div className="relative w-64 h-80 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
               <Image
                 src="/images/eduardo-hero.jpg"
@@ -55,10 +58,10 @@ export default async function PrincipalProfilePage({
                 </span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Bio Column */}
-          <div className="md:col-span-8 space-y-4">
+          <ScrollReveal variant="slide-right" delay={120} duration={720} immediate className="md:col-span-8 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono">
               <UserCheck className="w-3.5 h-3.5" />
               <span>{t.badge}</span>
@@ -97,37 +100,45 @@ export default async function PrincipalProfilePage({
                 <span>LinkedIn</span>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Three Execution Pillars */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-white">
-            {t.pillarsTitle}
-          </h2>
+          <ScrollReveal variant="blur-up" delay={0} duration={650}>
+            <h2 className="text-xl font-bold text-white">
+              {t.pillarsTitle}
+            </h2>
+          </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {t.pillars.map((pillar) => (
-              <div key={pillar.title} className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 space-y-2">
-                <div className="text-[11px] font-mono text-sky-400 font-semibold">{pillar.badge}</div>
-                <h3 className="text-base font-bold text-white">{pillar.title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{pillar.desc}</p>
-              </div>
+            {t.pillars.map((pillar, idx) => (
+              <ScrollReveal key={pillar.title} variant="scale-up" delay={idx * 90} duration={680} className="h-full">
+                <div className="h-full p-6 rounded-2xl bg-slate-900/60 border border-white/10 space-y-2 hover:border-sky-500/30 transition-colors">
+                  <div className="text-[11px] font-mono text-sky-400 font-semibold">{pillar.badge}</div>
+                  <h3 className="text-base font-bold text-white">{pillar.title}</h3>
+                  <p className="text-xs text-slate-300 leading-relaxed">{pillar.desc}</p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* Official Credentials Grid */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-white">
-            {t.credsTitle}
-          </h2>
+          <ScrollReveal variant="blur-up" delay={0} duration={650}>
+            <h2 className="text-xl font-bold text-white">
+              {t.credsTitle}
+            </h2>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-            {t.creds.map((cred) => (
-              <div key={cred} className="p-4 rounded-xl bg-slate-900/80 border border-white/5 flex items-center gap-2.5 text-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>{cred}</span>
-              </div>
+            {t.creds.map((cred, idx) => (
+              <ScrollReveal key={cred} variant="fade-up" delay={Math.min(idx * 60, 240)} duration={640}>
+                <div className="p-4 rounded-xl bg-slate-900/80 border border-white/5 flex items-center gap-2.5 text-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>{cred}</span>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

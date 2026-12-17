@@ -5,6 +5,7 @@ import { Locale } from '@/types';
 import { isValidLocale, getAllStaticLocaleParams } from '@/lib/i18n';
 import { getCVData } from '@/data/cv-data';
 import ExperienceSection from '@/components/sections/ExperienceSection';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { Briefcase, ArrowLeft } from 'lucide-react';
 
 export function generateStaticParams() {
@@ -59,22 +60,26 @@ export default async function ExperiencesHubPage({
         </div>
 
         {/* Hero Header */}
-        <div className="space-y-3 max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 light:bg-cyan-100 border border-cyan-500/30 text-xs font-mono text-cyan-400 dark:text-cyan-400 light:text-cyan-700">
-            <Briefcase className="w-3.5 h-3.5" />
-            <span className="uppercase tracking-wider">{cvData.common.careerTrackRecord}</span>
+        <ScrollReveal variant="blur-up" delay={40} duration={700} immediate>
+          <div className="space-y-3 max-w-3xl">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-950/70 dark:bg-cyan-950/70 light:bg-cyan-100 border border-cyan-500/30 text-xs font-mono text-cyan-400 dark:text-cyan-400 light:text-cyan-700">
+              <Briefcase className="w-3.5 h-3.5" />
+              <span className="uppercase tracking-wider">{cvData.common.careerTrackRecord}</span>
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              {cvData.common.careerExperiencesTitle}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              {cvData.common.careerExperiencesSubtitle}
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            {cvData.common.careerExperiencesTitle}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-            {cvData.common.careerExperiencesSubtitle}
-          </p>
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* 2-Step Interactive Experiences List (All cards start closed by default) */}
-      <ExperienceSection currentLocale={lang as Locale} cvData={cvData} />
+      <ScrollReveal variant="fade-up" delay={120} duration={720}>
+        <ExperienceSection currentLocale={lang as Locale} cvData={cvData} />
+      </ScrollReveal>
     </>
   );
 }

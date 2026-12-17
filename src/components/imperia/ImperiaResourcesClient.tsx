@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 type ResourceTab = 'all' | 'calculators' | 'guides' | 'templates';
 
@@ -69,47 +70,52 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
   return (
     <div className="space-y-12">
       {/* Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
-        {t.tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-              activeTab === tab.key
-                ? 'bg-white text-slate-950 font-semibold shadow-md'
-                : 'bg-slate-900/70 text-slate-300 hover:bg-slate-800 border border-white/10'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <ScrollReveal variant="fade-up" delay={100} duration={560} immediate>
+        <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
+          {t.tabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                activeTab === tab.key
+                  ? 'bg-white text-slate-950 font-semibold shadow-md'
+                  : 'bg-slate-900/70 text-slate-300 hover:bg-slate-800 border border-white/10'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </ScrollReveal>
 
       {/* SECTION 1: INTERACTIVE TOOLS & CALCULATORS */}
       {(activeTab === 'all' || activeTab === 'calculators') && (
         <section className="space-y-6">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-sky-400">
-                {t.toolsKicker}
-              </span>
-              <h2 className="text-2xl font-bold text-white mt-1">
-                {t.toolsTitle}
-              </h2>
+          <ScrollReveal variant="fade-up" delay={40} duration={640} immediate>
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-widest text-sky-400">
+                  {t.toolsKicker}
+                </span>
+                <h2 className="text-2xl font-bold text-white mt-1">
+                  {t.toolsTitle}
+                </h2>
+              </div>
+              <Link
+                href={`/${lang}/copilot`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:bg-sky-500/20 text-xs font-medium transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{t.toolsCopilotBtn}</span>
+              </Link>
             </div>
-            <Link
-              href={`/${lang}/copilot`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:bg-sky-500/20 text-xs font-medium transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{t.toolsCopilotBtn}</span>
-            </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Tool 1: BOM Disintermediation & 30/70 Contract Calculator */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-slate-900/60 border border-white/10 space-y-5">
+            <ScrollReveal key={`${activeTab}-calc1`} variant="scale-up" delay={60} duration={680} immediate={activeTab === 'calculators'} className="h-full">
+            <div className="h-full p-6 sm:p-7 rounded-3xl bg-slate-900/60 border border-white/10 space-y-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
@@ -181,9 +187,11 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
                 </div>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Tool 2: FCL 40ft HC Container Load Optimizer */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-slate-900/60 border border-white/10 space-y-5">
+            <ScrollReveal key={`${activeTab}-calc2`} variant="scale-up" delay={140} duration={680} immediate={activeTab === 'calculators'} className="h-full">
+            <div className="h-full p-6 sm:p-7 rounded-3xl bg-slate-900/60 border border-white/10 space-y-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/20">
@@ -260,6 +268,7 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
                 </p>
               </div>
             </div>
+            </ScrollReveal>
           </div>
         </section>
       )}
@@ -267,20 +276,29 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
       {/* SECTION 2: GUIDES & PLAYBOOKS */}
       {(activeTab === 'all' || activeTab === 'guides') && (
         <section className="space-y-6">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
-              {t.guidesKicker}
-            </span>
-            <h2 className="text-2xl font-bold text-white mt-1">
-              {t.guidesTitle}
-            </h2>
-          </div>
+          <ScrollReveal variant="fade-up" delay={40} duration={640} immediate={activeTab === 'guides'}>
+            <div>
+              <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
+                {t.guidesKicker}
+              </span>
+              <h2 className="text-2xl font-bold text-white mt-1">
+                {t.guidesTitle}
+              </h2>
+            </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {t.guides.map((guide) => (
+            {t.guides.map((guide, gIdx) => (
+              <ScrollReveal
+                key={`${activeTab}-${guide.id}`}
+                variant="scale-up"
+                delay={60 + gIdx * 80}
+                duration={680}
+                immediate={activeTab === 'guides'}
+                className="h-full"
+              >
               <div
-                key={guide.id}
-                className="p-6 rounded-3xl bg-slate-900/60 border border-white/10 hover:border-sky-500/40 transition-all flex flex-col justify-between space-y-4"
+                className="h-full p-6 rounded-3xl bg-slate-900/60 border border-white/10 hover:border-sky-500/40 transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -303,6 +321,7 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </section>
@@ -312,7 +331,8 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
       {(activeTab === 'all' || activeTab === 'templates') && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Interactive PSI/CLI Checklist */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-white/10 space-y-5">
+          <ScrollReveal variant="fade-up" delay={60} duration={680} immediate={activeTab === 'templates'} className="lg:col-span-7">
+          <div className="h-full p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-white/10 space-y-5">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2.5">
                 <CheckSquare className="w-5 h-5 text-emerald-400" />
@@ -350,9 +370,11 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
               })}
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Executive Dossiers & Downloads */}
-          <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-blue-950/30 border border-white/10 flex flex-col justify-between space-y-6">
+          <ScrollReveal variant="scale-up" delay={140} duration={700} immediate={activeTab === 'templates'} className="lg:col-span-5">
+          <div className="h-full p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-blue-950/30 border border-white/10 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono text-sky-400">
                 <FileText className="w-4 h-4" /> {t.dossiersBadge}
@@ -388,13 +410,14 @@ export default function ImperiaResourcesClient({ lang = 'es' }: { lang?: string 
               <ArrowRight className="w-4 h-4 text-blue-600" />
             </Link>
           </div>
+          </ScrollReveal>
         </section>
       )}
 
       {/* Modal Reader for Guides */}
       {activeGuide && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-w-2xl w-full rounded-3xl bg-slate-900 border border-white/15 p-6 sm:p-8 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="max-w-2xl w-full rounded-3xl bg-slate-900 border border-white/15 p-6 sm:p-8 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="text-[10px] font-mono text-sky-400 uppercase tracking-widest">

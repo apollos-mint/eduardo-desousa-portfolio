@@ -6,6 +6,7 @@ import { isValidLocale, getAllStaticLocaleParams } from '@/lib/i18n';
 import { getCVData } from '@/data/cv-data';
 import dynamic from 'next/dynamic';
 import EducationCertificatesSection from '@/components/sections/EducationCertificatesSection';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { GraduationCap, ArrowLeft } from 'lucide-react';
 
 const CertificationsScene = dynamic(() => import('@/components/3d/CertificationsScene'));
@@ -64,23 +65,25 @@ export default async function CertificationsHubPage({
         </div>
 
         {/* Page Header */}
-        <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-500/15 dark:bg-cyan-950/70 border border-cyan-500/30 text-xs font-mono text-cyan-800 dark:text-cyan-400">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span className="uppercase tracking-wider">{cvData.common.credentialsBadge}</span>
+        <ScrollReveal variant="blur-up" delay={40} duration={700} immediate>
+          <div className="space-y-4 max-w-3xl">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-500/15 dark:bg-cyan-950/70 border border-cyan-500/30 text-xs font-mono text-cyan-800 dark:text-cyan-400">
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span className="uppercase tracking-wider">{cvData.common.credentialsBadge}</span>
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              {cvData.common.educationAndCertificationsTitle}
+            </h1>
+            <p className="text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              {cvData.common.educationAndCertificationsSubtitle}
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {cvData.common.educationAndCertificationsTitle}
-          </h1>
-          <p className="text-base text-slate-700 dark:text-slate-200 leading-relaxed">
-            {cvData.common.educationAndCertificationsSubtitle}
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* Full Certifications & Degrees Accordion Section */}
-        <div className="pt-2">
+        <ScrollReveal variant="fade-up" delay={120} duration={720} immediate className="pt-2">
           <EducationCertificatesSection currentLocale={lang as Locale} cvData={cvData} hideHeader={true} />
-        </div>
+        </ScrollReveal>
       </div>
     </div>
   );

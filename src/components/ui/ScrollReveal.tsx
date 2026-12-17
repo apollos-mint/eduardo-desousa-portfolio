@@ -41,9 +41,9 @@ export default function ScrollReveal({
   children,
   variant = 'fade-up',
   delay = 0,
-  duration = 700,
+  duration = 680,
   className = '',
-  threshold = 0.08,
+  threshold = 0.04,
   immediate = false,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -67,9 +67,9 @@ export default function ScrollReveal({
     const node = ref.current;
     if (!node) return;
 
-    // Reveal immediately if already inside or above current viewport
+    // Reveal immediately if already inside or just below current viewport
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight * 1.04) {
       setVisible(true);
       return;
     }
@@ -77,7 +77,7 @@ export default function ScrollReveal({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 1.04) {
             setVisible(true);
             observer.disconnect();
             break;
@@ -86,7 +86,7 @@ export default function ScrollReveal({
       },
       {
         threshold,
-        rootMargin: '0px 0px -36px 0px',
+        rootMargin: '40px 0px 40px 0px',
       },
     );
 

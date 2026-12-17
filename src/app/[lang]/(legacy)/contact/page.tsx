@@ -4,6 +4,7 @@ import { Locale } from '@/types';
 import { isValidLocale, getAllStaticLocaleParams } from '@/lib/i18n';
 import { getCVData } from '@/data/cv-data';
 import ContactSection from '@/components/sections/ContactSection';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
@@ -52,7 +53,9 @@ export default async function ContactPage({
           <span>{cvData.navigation.backToHome}</span>
         </Link>
       </div>
-      <ContactSection currentLocale={lang as Locale} cvData={cvData} />
+      <ScrollReveal variant="fade-up" delay={40} duration={700} immediate>
+        <ContactSection currentLocale={lang as Locale} cvData={cvData} />
+      </ScrollReveal>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import ImperiaHeader from './ImperiaHeader';
 import ImperiaFooter from './ImperiaFooter';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import {
   Globe,
@@ -65,34 +66,38 @@ export default function ImperiaServiceDetailPage({
   const HeroIcon = theme.HeroIcon;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans overflow-x-hidden max-w-full">
       <ImperiaHeader currentLang={lang} />
 
-      <main className="flex-1 pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-16 w-full">
+      <main className="flex-1 pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-12 w-full">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-          <Link href={`/${lang}`} className="hover:text-white flex items-center gap-1">
-            <ArrowLeft className="w-3.5 h-3.5" /> {sub.homeLabel}
-          </Link>
-          <span>/</span>
-          <span>{sub.servicesLabel}</span>
-          <span>/</span>
-          <span className={theme.accentText}>{page.title}</span>
-        </div>
+        <ScrollReveal variant="fade" delay={0} duration={500} immediate>
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <Link href={`/${lang}`} className="hover:text-white flex items-center gap-1">
+              <ArrowLeft className="w-3.5 h-3.5" /> {sub.homeLabel}
+            </Link>
+            <span>/</span>
+            <span>{sub.servicesLabel}</span>
+            <span>/</span>
+            <span className={theme.accentText}>{page.title}</span>
+          </div>
+        </ScrollReveal>
 
         {/* Hero Banner */}
-        <div className="space-y-4">
-          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono ${theme.badgeClass}`}>
-            <HeroIcon className="w-3.5 h-3.5" />
-            <span>{page.badge}</span>
+        <ScrollReveal variant="blur-up" delay={60} duration={700} immediate>
+          <div className="space-y-4">
+            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono ${theme.badgeClass}`}>
+              <HeroIcon className="w-3.5 h-3.5" />
+              <span>{page.badge}</span>
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              {page.title}
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+              {page.subtitle}
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            {page.title}
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
-            {page.subtitle}
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* 4 Technical Deep-Dives */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -100,57 +105,63 @@ export default function ImperiaServiceDetailPage({
             const CardIcon = theme.cardIcons[idx % theme.cardIcons.length];
             const accent = theme.cardAccent[idx % theme.cardAccent.length];
             return (
-              <div key={card.label} className="p-6 rounded-2xl bg-slate-900/60 border border-white/10 space-y-3">
-                <div className={`flex items-center gap-2 font-mono text-xs font-semibold ${accent}`}>
-                  <CardIcon className="w-4 h-4 shrink-0" /> {card.label}
+              <ScrollReveal key={card.label} variant="scale-up" delay={80 + idx * 80} duration={680} immediate={idx < 2} className="h-full">
+                <div className="h-full p-6 rounded-2xl bg-slate-900/60 border border-white/10 hover:border-sky-500/30 transition-colors space-y-3">
+                  <div className={`flex items-center gap-2 font-mono text-xs font-semibold ${accent}`}>
+                    <CardIcon className="w-4 h-4 shrink-0" /> {card.label}
+                  </div>
+                  <h2 className="text-lg font-bold text-white">
+                    {card.title}
+                  </h2>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {card.desc}
+                  </p>
                 </div>
-                <h2 className="text-lg font-bold text-white">
-                  {card.title}
-                </h2>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  {card.desc}
-                </p>
-              </div>
+              </ScrollReveal>
             );
           })}
         </div>
 
         {/* Track Record & Proof Card */}
-        <div className={`rounded-2xl bg-gradient-to-br border p-6 sm:p-8 space-y-4 ${theme.proofClass}`}>
-          <div className={`flex items-center gap-2 text-xs font-mono font-bold ${theme.accentText}`}>
-            <CheckCircle2 className="w-4 h-4" /> {page.proofBadge}
+        <ScrollReveal variant="fade-up" delay={60} duration={700}>
+          <div className={`rounded-2xl bg-gradient-to-br border p-6 sm:p-8 space-y-4 ${theme.proofClass}`}>
+            <div className={`flex items-center gap-2 text-xs font-mono font-bold ${theme.accentText}`}>
+              <CheckCircle2 className="w-4 h-4" /> {page.proofBadge}
+            </div>
+            <h3 className="text-xl font-bold text-white">
+              {page.proofTitle}
+            </h3>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              {page.proofDesc}
+            </p>
+            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-400">
+              {page.proofTags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
           </div>
-          <h3 className="text-xl font-bold text-white">
-            {page.proofTitle}
-          </h3>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            {page.proofDesc}
-          </p>
-          <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-400">
-            {page.proofTags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        </div>
+        </ScrollReveal>
 
         {/* CTA Banner */}
-        <div className="rounded-2xl bg-slate-900 border border-white/10 p-8 text-center space-y-4">
-          <h3 className="text-2xl font-bold text-white">
-            {page.ctaTitle}
-          </h3>
-          <p className="text-sm text-slate-400 max-w-xl mx-auto">
-            {page.ctaDesc}
-          </p>
-          <div className="pt-2">
-            <Link
-              href={`/${lang}/book`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition-all shadow-lg"
-            >
-              <Calendar className="w-4 h-4 text-blue-600" />
-              <span>{page.ctaBtn}</span>
-            </Link>
+        <ScrollReveal variant="scale-up" delay={80} duration={700}>
+          <div className="rounded-2xl bg-slate-900 border border-white/10 p-8 text-center space-y-4">
+            <h3 className="text-2xl font-bold text-white">
+              {page.ctaTitle}
+            </h3>
+            <p className="text-sm text-slate-400 max-w-xl mx-auto">
+              {page.ctaDesc}
+            </p>
+            <div className="pt-2">
+              <Link
+                href={`/${lang}/book`}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition-all shadow-lg"
+              >
+                <Calendar className="w-4 h-4 text-blue-600" />
+                <span>{page.ctaBtn}</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </main>
 
       <ImperiaFooter lang={lang} />
