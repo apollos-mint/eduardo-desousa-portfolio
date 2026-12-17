@@ -21,7 +21,7 @@ export default function JsonLd({ lang }: JsonLdProps) {
         jobTitle: 'Staff Operations, Quality & High-Tech Process Leader',
         url: BASE_URL,
         image: `${BASE_URL}/images/eduardo-hero.jpg`,
-        email: 'mailto:desousaej@gmail.com',
+        email: 'mailto:contact@desousaops.com',
         telephone: '+34-661-440-045',
         nationality: ['Portuguese', 'Venezuelan'],
         address: {
@@ -91,7 +91,7 @@ export default function JsonLd({ lang }: JsonLdProps) {
           '@id': `${BASE_URL}/#person`,
         },
         telephone: '+34-661-440-045',
-        email: 'mailto:desousaej@gmail.com',
+        email: 'mailto:contact@desousaops.com',
         priceRange: '€5,400 - €8,500',
         address: {
           '@type': 'PostalAddress',

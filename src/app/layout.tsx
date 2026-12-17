@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     'DACH Manufacturing Advisory',
     'Valencia Industrial Operations',
   ],
-  authors: [{ name: 'Eduardo de Sousa', url: 'mailto:desousaej@gmail.com' }],
+  authors: [{ name: 'Eduardo de Sousa', url: 'mailto:contact@desousaops.com' }],
   creator: 'Eduardo de Sousa',
   publisher: 'De Sousa Ops | Industrial Operations Advisory',
   robots: {

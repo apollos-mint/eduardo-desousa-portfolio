@@ -14,7 +14,7 @@ ORG:Digital Operations, Global Sourcing & Software Architecture
 TITLE:${roleTitle || 'Director of Digital Operations, Quality Systems & Global Sourcing'}
 TEL;TYPE=CELL,VOICE:+34661440045
 TEL;TYPE=WHATSAPP,MSG:+34661440045
-EMAIL;TYPE=PREF,INTERNET:desousaej@gmail.com
+EMAIL;TYPE=PREF,INTERNET:contact@desousaops.com
 ADR;TYPE=WORK:;;Enguera;Comunidad Valenciana;;46810;Spain
 NOTE:${note || 'Lean Six Sigma Black Belt (DMAIC) | CMMS Software Architect | Direct Factory Sourcing (-75% BOM) | ASML Supply Chain Ecosystem'}
 URL:https://desousaops.com

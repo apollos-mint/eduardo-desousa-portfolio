@@ -79,7 +79,18 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-          {/* Official Option 03 + 07 De Sousa Ops Brand Lockup */}
+          {/* Mobile Menu Button (Left on Mobile/Tablet) */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2.5 rounded-xl bg-slate-900 text-slate-200 hover:text-white border border-white/15 cursor-pointer shrink-0 active:scale-95 transition-transform"
+            aria-label={t.openMenuAria}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
+          {/* Official Option 03 + 07 De Sousa Ops Brand Lockup (Right on Mobile, Left on Desktop) */}
           <Link href={`/${currentLang}`} className="group shrink-0">
             <DeSousaOpsLogo variant="dark" subtitle={t.brandSub} />
           </Link>
@@ -173,7 +184,7 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
           </nav>
 
           {/* Right Header Actions */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             {/* Language Switcher Pill */}
             <div className="relative">
               <button
@@ -218,16 +229,6 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
               <span>{t.bookCta}</span>
             </Link>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-white/10"
-            aria-label={t.openMenuAria}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
 
@@ -396,7 +397,7 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-full bg-slate-950/95 backdrop-blur-2xl border-b border-white/10 p-5 space-y-4 shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden absolute inset-x-0 top-full z-50 bg-[#030407]/95 backdrop-blur-2xl border-b border-white/15 p-5 space-y-4 shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[82vh] overflow-y-auto">
           <div className="space-y-1">
             <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 px-3">
               {t.mobileSpecialized}
@@ -471,15 +472,15 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
             </Link>
           </div>
 
-          <div className="border-t border-white/10 pt-3 flex items-center justify-between">
-            <div className="flex gap-1.5 flex-wrap">
+          <div className="border-t border-white/10 pt-3.5 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-1.5 flex-wrap">
               {LANGUAGES.map((l) => (
                 <Link
                   key={l.code}
                   href={switchLangHref(l.code)}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-2 py-1 rounded text-xs font-mono uppercase ${
-                    currentLang === l.code ? 'bg-sky-500 text-white' : 'bg-slate-900 text-slate-400'
+                  className={`flex-1 text-center px-2 py-1.5 rounded-lg text-xs font-mono uppercase transition-colors ${
+                    currentLang === l.code ? 'bg-sky-500 text-white font-semibold' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
                   }`}
                 >
                   {l.code}
@@ -490,7 +491,7 @@ export default function ImperiaHeader({ currentLang = 'es' }: ImperiaHeaderProps
             <Link
               href={`/${currentLang}/book`}
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-2 rounded-full bg-white text-slate-950 font-bold text-xs"
+              className="w-full text-center px-4 py-2.5 rounded-full bg-white text-slate-950 font-bold text-xs whitespace-nowrap shadow-md"
             >
               {t.bookCta}
             </Link>

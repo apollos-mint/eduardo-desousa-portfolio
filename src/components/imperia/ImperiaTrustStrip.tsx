@@ -46,8 +46,8 @@ export default function ImperiaTrustStrip({ lang = 'es' }: { lang?: string }) {
   const t = getImperiaCopy(lang).trust;
 
   return (
-    <section className="relative z-10 w-full max-w-full -mt-12 pt-10 pb-16 bg-transparent overflow-hidden">
-      <div className="relative z-10 w-full max-w-[1780px] mx-auto px-3 sm:px-6 space-y-8">
+    <section className="relative z-10 w-full max-w-full -mt-6 pt-6 pb-10 bg-transparent overflow-hidden">
+      <div className="relative z-10 w-full max-w-[1780px] mx-auto px-3 sm:px-6 space-y-6">
         {/* Verified Track Record Header — Flush-Left, Editorial Typography */}
         <ScrollReveal variant="fade-up" delay={40} duration={700}>
           <div className="text-left space-y-1.5 px-1 sm:px-2">

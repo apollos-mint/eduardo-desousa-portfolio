@@ -17,9 +17,9 @@ export default function ImperiaBentoGrid({ lang = 'es' }: { lang?: string }) {
   const t = getImperiaCopy(lang).bento;
 
   return (
-    <section className="relative w-full max-w-full py-20 bg-transparent text-white overflow-hidden">
+    <section className="relative w-full max-w-full py-10 sm:py-14 bg-transparent text-white overflow-hidden">
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[200px] sm:w-[560px] sm:h-[340px] bg-sky-500/[0.06] rounded-full blur-[120px]" aria-hidden="true" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">

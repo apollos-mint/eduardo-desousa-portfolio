@@ -12,8 +12,8 @@ export default function ImperiaFooter({ lang = 'es' }: { lang?: string }) {
   const t = copy.footer;
 
   return (
-    <footer className="relative w-full max-w-full bg-gradient-to-b from-transparent via-[#020305] to-black text-white pt-20 pb-12 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+    <footer className="relative w-full max-w-full bg-gradient-to-b from-transparent via-[#020305] to-black text-white pt-12 sm:pt-14 pb-10 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9 relative z-10">
         {/* Top 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Info */}

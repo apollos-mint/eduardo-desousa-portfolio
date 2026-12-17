@@ -5,7 +5,7 @@ export const nlData: CVContent = {
     name: 'Eduardo',
     surname: 'de Sousa',
     fullName: 'Eduardo de Sousa',
-    email: 'desousaej@gmail.com',
+    email: 'contact@desousaops.com',
     phones: {
       callsOnly: '+34-661-440-045',
       callsAndWhatsApp: '+34-661-440-045',

@@ -2045,7 +2045,7 @@ export default function SwissB2BAdvisory({
                   <span>{t.opt1_whatsapp}</span>
                 </a>
                 <a
-                  href="mailto:desousaej@gmail.com"
+                  href="mailto:contact@desousaops.com"
                   className="flex items-center gap-1.5 hover:text-[#0066CC] font-medium"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#0066CC]" />
