@@ -157,7 +157,7 @@ export default function ImperiaHero({ lang = 'es' }: ImperiaHeroProps) {
 
         {/* Dynamic Main Headline */}
         <ScrollReveal variant="blur-up" delay={90} duration={750} immediate>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl drop-shadow-md">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.22] max-w-4xl drop-shadow-md">
             {t.headlinePrefix}{' '}
             <br className="hidden sm:inline" />
             <RotatingText words={t.rotatingPhrases} />

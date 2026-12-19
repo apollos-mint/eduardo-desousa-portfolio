@@ -100,7 +100,7 @@ export default function HomeHeroPrompt({ lang = 'es' }: { lang?: string }) {
             <div className="flex items-center gap-2 text-slate-400">
               <span className="hidden sm:inline">{t.techLabel}</span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono">
-                <Sparkles className="w-3 h-3 text-sky-400" /> OptiAsset AI Triage
+                <Sparkles className="w-3 h-3 text-sky-400" /> De Sousa Ops IA
               </span>
             </div>
           </div>

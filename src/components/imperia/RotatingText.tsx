@@ -47,7 +47,7 @@ export default function RotatingText({
 
   return (
     <span
-      className={`inline-block transition-all duration-300 ease-out font-semibold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-300 to-emerald-400 ${getAnimationClass()} ${className}`}
+      className={`inline-block leading-[1.32] pb-2 pt-0.5 transition-all duration-300 ease-out font-semibold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-300 to-emerald-400 ${getAnimationClass()} ${className}`}
     >
       {currentWord}
     </span>
