@@ -720,8 +720,8 @@ export function SourcingComparatorWidget({ lang }: { lang?: string }) {
           unitBadge={`€ / ${displayUnit}`}
           value={currentPrice}
           decimals={priceDecimals}
-          min={isMilli ? 0.001 : 0.01}
-          sliderMax={activeUnit.priceMaxSlider}
+          min={0}
+          sliderMax={activeUnit.id === 'containers' ? activeUnit.priceMaxSlider : 5000}
           step={priceStep}
           accentClass="accent-sky-400"
           textColorClass="text-white"
