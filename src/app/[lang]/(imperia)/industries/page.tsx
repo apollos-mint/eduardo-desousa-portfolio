@@ -5,7 +5,7 @@ import ImperiaFooter from '@/components/imperia/ImperiaFooter';
 import ImperiaIndustriesClient from '@/components/imperia/ImperiaIndustriesClient';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
-import { ArrowLeft, Factory, Sparkles } from 'lucide-react';
+import { ArrowLeft, Sparkles } from 'lucide-react';
 
 export default async function IndustriesPage({
   params,
@@ -35,10 +35,6 @@ export default async function IndustriesPage({
         {/* Hero Banner */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <ScrollReveal variant="blur-up" delay={60} duration={700} immediate className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono">
-              <Factory className="w-3.5 h-3.5" />
-              <span>{t.badge}</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               {t.title}
             </h1>

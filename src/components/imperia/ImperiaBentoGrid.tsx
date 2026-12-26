@@ -8,7 +8,6 @@ import {
   Database,
   Clock,
   ArrowUpRight,
-  Zap,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -67,13 +66,6 @@ export default function ImperiaBentoGrid({ lang = 'es' }: { lang?: string }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
         {/* Section Header with Staggered Dynamic Transitions */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <ScrollReveal variant="scale-up" delay={0} duration={650}>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-400/25 text-xs font-mono text-sky-200 shadow-lg shadow-sky-500/10 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping" />
-              <Zap className="w-3.5 h-3.5 text-sky-400" />
-              <span className="tracking-wider">{t.kicker}</span>
-            </div>
-          </ScrollReveal>
           <ScrollReveal variant="blur-up" delay={90} duration={780}>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-100 to-slate-300 bg-clip-text text-transparent">
               {t.title}

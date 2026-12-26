@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Shield, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import RotatingText from './RotatingText';
 import HomeHeroPrompt from './HomeHeroPrompt';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -147,14 +147,6 @@ export default function ImperiaHero({ lang = 'es' }: ImperiaHeroProps) {
 
       {/* Hero Content */}
       <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center space-y-6">
-        {/* Eyebrow Pill */}
-        <ScrollReveal variant="blur-up" delay={0} duration={650} immediate>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neutral-950/80 border border-white/15 text-neutral-200 text-xs font-mono uppercase tracking-widest backdrop-blur-md shadow-lg">
-            <Shield className="w-3.5 h-3.5 text-sky-400" />
-            <span>{t.eyebrow}</span>
-          </div>
-        </ScrollReveal>
-
         {/* Dynamic Main Headline */}
         <ScrollReveal variant="blur-up" delay={90} duration={750} immediate>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.22] max-w-4xl drop-shadow-md">

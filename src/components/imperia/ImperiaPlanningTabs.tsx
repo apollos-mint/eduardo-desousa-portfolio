@@ -6,7 +6,6 @@ import {
   CheckCircle,
   ChevronRight,
   ArrowUpRight,
-  Layers,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -33,12 +32,6 @@ export default function ImperiaPlanningTabs({ lang = 'es' }: { lang?: string }) 
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <ScrollReveal variant="blur-up" delay={0} duration={650}>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
-              <Layers className="w-3.5 h-3.5 text-sky-400" />
-              <span>{t.kicker}</span>
-            </div>
-          </ScrollReveal>
           <ScrollReveal variant="blur-up" delay={90} duration={720}>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               {t.title}

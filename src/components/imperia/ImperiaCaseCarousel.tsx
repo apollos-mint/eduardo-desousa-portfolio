@@ -8,7 +8,6 @@ import {
   Ship,
   CheckCircle2,
   ArrowUpRight,
-  BarChart2,
 } from 'lucide-react';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import ScrollReveal from '@/components/ui/ScrollReveal';
@@ -30,10 +29,6 @@ export default function ImperiaCaseCarousel({ lang = 'es' }: { lang?: string }) 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <ScrollReveal variant="slide-left" delay={0} duration={720} className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
-              <BarChart2 className="w-3.5 h-3.5 text-sky-400" />
-              <span>{t.kicker}</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               {t.title}
             </h2>

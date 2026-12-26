@@ -7,7 +7,6 @@ import ImperiaFooter from '@/components/imperia/ImperiaFooter';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import {
-  Calendar,
   Clock,
   ShieldCheck,
   ArrowLeft,
@@ -63,10 +62,6 @@ export default function BookingPage({
         {/* Title */}
         <ScrollReveal variant="blur-up" delay={60} duration={700} immediate>
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>{t.badge}</span>
-            </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
               {t.title}
             </h1>

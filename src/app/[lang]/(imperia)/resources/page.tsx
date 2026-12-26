@@ -5,7 +5,7 @@ import ImperiaFooter from '@/components/imperia/ImperiaFooter';
 import ImperiaResourcesClient from '@/components/imperia/ImperiaResourcesClient';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
-import { ArrowLeft, Wrench } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export default async function ResourcesPage({
   params,
@@ -35,10 +35,6 @@ export default async function ResourcesPage({
         {/* Hero Banner */}
         <ScrollReveal variant="blur-up" delay={60} duration={700} immediate>
           <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
-              <Wrench className="w-3.5 h-3.5" />
-              <span>{t.badge}</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               {t.title}
             </h1>

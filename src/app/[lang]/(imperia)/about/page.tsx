@@ -11,7 +11,6 @@ import {
   Calendar,
   CheckCircle2,
   MapPin,
-  Target,
 } from 'lucide-react';
 
 export default async function AboutPage({
@@ -42,11 +41,6 @@ export default async function AboutPage({
         {/* Hero Split */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <ScrollReveal variant="slide-left" delay={60} duration={700} immediate className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono">
-              <Target className="w-3.5 h-3.5" />
-              <span>{copy.badge}</span>
-            </div>
-
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               {copy.headline}
             </h1>

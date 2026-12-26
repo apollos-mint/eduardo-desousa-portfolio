@@ -5,9 +5,7 @@ import ImperiaFooter from './ImperiaFooter';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import {
-  Globe,
   ShieldCheck,
-  Cpu,
   CheckCircle2,
   ArrowLeft,
   Calendar,
@@ -27,26 +25,20 @@ export type ServiceKey = 'sourcing' | 'quality' | 'systems';
 
 const SERVICE_THEME = {
   sourcing: {
-    HeroIcon: Globe,
     cardIcons: [DollarSign, ShieldCheck, FileCheck, Ship],
     accentText: 'text-sky-400',
-    badgeClass: 'bg-sky-500/10 border-sky-500/20 text-sky-400',
     proofClass: 'from-slate-900/90 to-sky-950/40 border-sky-500/30',
     cardAccent: ['text-sky-400', 'text-emerald-400', 'text-purple-400', 'text-blue-400'],
   },
   quality: {
-    HeroIcon: ShieldCheck,
     cardIcons: [Award, RotateCcw, Wrench, Layers],
     accentText: 'text-emerald-400',
-    badgeClass: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
     proofClass: 'from-slate-900/90 to-emerald-950/40 border-emerald-500/30',
     cardAccent: ['text-emerald-400', 'text-sky-400', 'text-purple-400', 'text-blue-400'],
   },
   systems: {
-    HeroIcon: Cpu,
     cardIcons: [Database, Tablet, Settings, ShieldCheck],
     accentText: 'text-blue-400',
-    badgeClass: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
     proofClass: 'from-slate-900/90 to-blue-950/40 border-blue-500/30',
     cardAccent: ['text-blue-400', 'text-sky-400', 'text-purple-400', 'text-emerald-400'],
   },
@@ -63,7 +55,6 @@ export default function ImperiaServiceDetailPage({
   const sub = copy.subpages;
   const page = sub.servicePages[serviceKey];
   const theme = SERVICE_THEME[serviceKey];
-  const HeroIcon = theme.HeroIcon;
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans overflow-x-hidden max-w-full">
@@ -86,10 +77,6 @@ export default function ImperiaServiceDetailPage({
         {/* Hero Banner */}
         <ScrollReveal variant="blur-up" delay={60} duration={700} immediate>
           <div className="space-y-4">
-            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono ${theme.badgeClass}`}>
-              <HeroIcon className="w-3.5 h-3.5" />
-              <span>{page.badge}</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               {page.title}
             </h1>

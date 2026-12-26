@@ -6,7 +6,6 @@ import ImperiaFooter from '@/components/imperia/ImperiaFooter';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import { getImperiaCopy } from '@/data/imperia-locales';
 import {
-  UserCheck,
   CheckCircle2,
   ArrowLeft,
   Calendar,
@@ -62,11 +61,6 @@ export default async function PrincipalProfilePage({
 
           {/* Bio Column */}
           <ScrollReveal variant="slide-right" delay={120} duration={720} immediate className="md:col-span-8 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono">
-              <UserCheck className="w-3.5 h-3.5" />
-              <span>{t.badge}</span>
-            </div>
-
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               Eduardo de Sousa
             </h1>

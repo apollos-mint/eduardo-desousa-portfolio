@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   ArrowLeft,
   Calendar,
-  Clock,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -41,10 +40,6 @@ export default async function PricingPage({
         {/* Hero */}
         <ScrollReveal variant="blur-up" delay={60} duration={700} immediate>
           <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-sky-400" />
-              <span>{t.badge}</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
               {t.title}
             </h1>
